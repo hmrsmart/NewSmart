@@ -1,0 +1,548 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.4/jquery-confirm.min.css" integrity="sha512-0V10q+b1Iumz67sVDL8LPFZEEavo6H/nBSyghr7mm9JEQkOAm91HNoZQRvQdjennBb/oEuW+8oZHVpIKq+d25g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.css" integrity="sha512-zrPsLVYkdDha4rbMGgk9892aIBPeXti7W77FwOuOBV85bhRYi9Gh+gK+GWJzrUnaCiIEm7YfXOxW8rzYyTuI1A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/4.0.1/min/dropzone.min.css" rel="stylesheet">
+                        <div class="xp-email-rightbar">
+<div class="card m-b-30 text-right">
+                                <div class="card-header bg-white">
+                                    <h5 class="card-title text-black">كتاب جديد</h5>
+                                </div>
+                                <div class="card-body">  
+                                <div id="clickarea">
+                                      <div class="form-group row">
+                                        <div class="col-sm-4">
+                                          <input type="email" class="form-control" id="to_name" name="to_name" placeholder="اسم المرسل اليه">
+                                        </div>
+                                      </div>
+                                          <input type="hidden" id="to_id">
+                                       
+                                      <div class="form-group row">
+                                        <div class="col-sm-4">
+                                          <input type="text" class="form-control" id="subject" placeholder="الموضوع">
+                                        </div>
+                                      </div>  
+                                <form id="mainfile" class="dropzone" method="post" enctype="multipart/form-data">
+                                <embed id="viewfile" src="">
+                                </embed>
+                                      </form>
+                                
+                                      <div class="form-group row">
+                                            <div class="col-sm-12">
+                                                <textarea id="editor11" class="summernote1 speecharea" name="textarea#basic-example"></textarea>
+                                                <div id="summernote"></div>
+                                            </div>
+                                      </div>
+
+                                      <form id="attachmentzone" class="dropzone" method="post" enctype="multipart/form-data">
+                                      </form>
+
+                                      </div>
+                                      <div class="form-group row text-center">
+                                        <div class="col-sm-10">
+                                          <button type="button" onclick="send_doc()" name="send" class="btn btn-primary my-1">ارسال <i class="icon-paper-plane"></i></button>
+                                          <button type="submit" name="save" class="btn btn-success my-1">حفظ <i class="icon-drawer"></i></button>
+                                        </div>
+                                      </div>
+                                      <button type="button" onclick="arFunction()">GET</button>
+                                             
+                                </div>
+                            </div>
+                        </div>
+<!-- include summernote css/js -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.17/summernote-bs4.min.css" rel="stylesheet">
+
+<script>
+//files: {fileList: dataString}
+//get_id = 0;
+//$.ajax({                                      
+//      url: 'get-id.php',              
+//      type: "post", 
+//     // dataType: "json",   
+//    // dataType: 'html',      
+//      data: {my_id : my_id},
+//                     
+//      success: function(getid) {
+//        get_id = getid.toString();
+//        
+//         console.log(get_id);
+//
+//       },
+//      error: function(er) {
+//        alert('يرجى تسجيل الدخول من خلال اعادة تحميل الصفحة!');
+//      } 
+//   }); 
+// 
+    var fileList=[];
+    fileList.length = 0;
+    //console.log(fileList);
+    var myContent = '';
+    //console.log(myDropzone.files);
+function arFunction() {
+myContent = $('#editor11').summernote('code');
+//myContent1 = myContent.toString();
+//myContent = myContent.replaceAll('<', '*^*');
+//myContent = myContent.replaceAll('>', '$^$');
+myContent = myContent.replaceAll('&nbsp;', ' ');
+myContent = myContent.replaceAll('&quot;', '"');
+//console.log(myContent);
+$.ajax({                                      
+      url: 'index_files/tcpdf/examples/test-pdf.php',              
+      type: "post", 
+     // dataType: "json",   
+     dataType: 'html',      
+      data: {daty : myContent, fname : 'test.pdf'},
+                     
+      beforeSend: function() {
+          
+          },
+      success: function(e) {
+         console.log(e);
+         
+       },
+      error: function(er) {
+        console.log('Error : '+er);
+      } 
+   });
+}
+
+function shfiles() {
+    fileList.length = 0;
+   //fname = '';   
+    $.each(myDropzone.file, function( index, value ) {
+       // fname = value;
+  fileList.push(value);
+});
+//myDropzone.files.forEach(arFunction);
+console.log(get_id);
+}
+
+function send_doc(){
+            
+//shfiles();
+
+ //from_id = $("#to_name").val();
+ to_id = $("#to_id").val();
+ subject = $("#subject").val();
+
+var myContent = $('#editor11').summernote('code');
+
+//myContent = myContent1.replace('<', '*^*');
+//myContent = myContent1.replace('>', '$^$');
+//myContent = myContent1.replace('&nbsp;', ' ');
+//myContent = myContent1.replace('&quot;', '"');
+//console.log(myContent);
+//files: {fileList: dataString}
+$.ajax({                                      
+      url: 'api/sendbook',              
+      type: "post", 
+     // dataType: "json",   
+    // dataType: 'html',      
+      data: { _csrf : csrfp, to_id : to_id, subject : subject, attachs : JSON.stringify(attachments) },
+                     
+//      beforeSend: function() {
+//          
+//          },
+      success: function(e) {
+         console.log(e);
+         
+       },
+      error: function(er) {
+        console.log('Error : '+er);
+      } 
+   });    
+   
+}
+
+function spdf(){
+
+ to_name = $("#to_name").val();
+ to_id = $("#to_id").val();
+ subject = $("#subject").val();
+
+var myContent = $('#editor11').summernote('code');
+myContent = myContent.replace('&nbsp;', ' ');
+myContent = myContent.replace('<', '*^*');
+myContent = myContent.replace('>', '$^$');
+
+//myContent = myContent.replace('<', '\<');
+//myContent = myContent.replace('>', '\>');
+//myContent1 = myContent.replace('&nbsp;', ' ');   
+
+$.ajax({                                      
+      url: 'index_files/tcpdf/examples/save_pdf.php',              
+      type: "post", 
+     // dataType: "json",   
+     dataType: 'html',      
+      data: {to_id : to_id, subject : subject, myContent : myContent, from_name : my_name, emid : my_id},
+      //data: "to_id="+to_id+"&subject="+subject+"&myContent="+myContent1+"&to_name="+to_name+"&emid="+gsess,                
+      beforeSend: function() {
+          //$('#current_page').append("loading..");
+          },
+      success: function(e) {
+         console.log(e);
+       $('.xp-contentbar').html('<iframe src="'+e+'" style="width:100%;height:700px;"></iframe>');
+         //alert('Success');
+       },
+      error: function(er) {
+        alert('Error');
+      } 
+   });    
+//$('.xp-contentbar').html('<iframe src="index_files/تنفيذ توصيات رقم 3681 في 23-11-2021.pdf" style="width:100%;height:700px;"></iframe>');
+ 
+
+//<object data="index_files/2SC4106.pdf"></object>
+}
+function swaly1(){
+//var myContent = tinymce.activeEditor.getContent();
+//var myContent = $('#editor11').summernote('code');
+//myContent = myContent.replace('&nbsp;', ' ');
+console.log(myDropzone.files);
+}
+
+function h2p(){
+var opt = {
+  filename:     'myfile.pdf',
+  image:        { type: 'jpeg', quality: 0.98 },
+  html2canvas:  { scale: 1 },
+  jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+};
+
+//var element = document.getElementById('element-to-print');
+var element = $('#editor11').summernote('code');
+myContent = element.replace('&nbsp;', ' ');
+html2pdf().set(opt).from(myContent).save();
+
+}
+
+// load_script('https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.4/jquery-confirm.min.js','script');
+// load_script('https://cdnjs.cloudflare.com/ajax/libs/Trumbowyg/2.25.1/trumbowyg.min.js','script');
+// load_script('index_files/tinymce/tinymce.min.js','script');
+// load_script('index_files/script.js','script');
+attachments = [];
+function swaly(){
+//console.log($("#editor11").val());
+//$("#editor11").html("Hello"); 
+
+vbn = `<p>السيد رئيس الجامعة المحترم...</p>
+<p> </p>
+<p style="text-align: center;">م / فريق عمل</p>
+<p style="text-align: right;">تحية طيبة...</p>
+<p style="text-align: right;">      يرجى التفضل بالموافقة على تشكيل فريق عمل.</p>
+<p style="text-align: right;"> </p>
+<p style="text-align: center;">مع التقدير...</p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"> </p>
+<p style="text-align: left;">م.م. حسين محمد رضا</p>
+<p style="text-align: left;">شعبة المدن الذكية</p>`
+
+
+
+//var target = document.getElementById("#editor11")
+
+//if (target.setRangeText) {
+    //if setRangeText function is supported by current browser
+//    target.setRangeText(vbn)
+//} else {
+//    target.focus()
+//    document.execCommand('insertText', false /*no UI*/, vbn);
+//}
+
+//$('#editor11').trumbowyg('html', vbn);
+$('#editor11').summernote('code', vbn);
+//$('#editor11').val(vbn);
+//document.getElementById("#editor11").innerHTML = 5 + 6;
+//tinymce.activeEditor.setContent(vbn);
+}
+var script_arr = [
+    'https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.4/jquery-confirm.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.17/summernote-bs4.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/dropzone/4.2.0/min/dropzone.min.js',
+    //'https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/tinymce.min.js',
+    //'https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/plugins/code/plugin.min.js',
+    //'https://cdn.jsdelivr.net/npm/tinymce@5.10.2/tinymce.min.js',
+    //'https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/plugins/template/plugin.min.js',
+    //'https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/plugins/advlist/plugin.min.js',
+    //'https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/plugins/save/plugin.min.js',
+    //'./index_files/tinymce/langs/ar.js',
+    //'index_files/script.js'
+];
+$.getMultiScripts = function(arr, path) {
+    var _arr = $.map(arr, function(scr) {
+        return $.getScript( (path||"") + scr );
+    });
+        
+    _arr.push($.Deferred(function( deferred ){
+        $( deferred.resolve );
+    }));
+        
+    return $.when.apply($, _arr);
+}
+$(document).ready(function() {
+$.getMultiScripts(script_arr).done(function() {
+
+ $('#editor11').summernote({
+   height: 300,                 // set editor height
+ minHeight: null,             // set minimum height of editor
+maxHeight: null,             // set maximum height of editor
+ focus: true  
+});
+
+console.log(csrfp)
+
+$.getMultiScripts(script_arr).done(function() {
+
+
+  Dropzone.autoDiscover = false;
+  myDropzone = new Dropzone ('#attachmentzone', { // The camelized version of the ID of the form element
+
+  url: "/api/upload" ,
+  //autoProcessQueue: false,
+  headers: {
+    'X-CSRF-Token': csrfp
+  },
+  //data: {'_csrf' : csrfp},
+  paramName: "file", // The name that will be used to transfer the file
+ // params: {_csrf : csrfp},
+  maxFilesize: 2, // MB
+  addRemoveLinks: true,
+   success:function(file, response)
+        {
+        //console.log(response.filename)
+        file.previewElement.id = response;
+        attachments.push(response);
+        // file.name.dest = response.filename
+        },
+ removedfile: function(file) {
+         //var fileName = file.name.dest; 
+$.ajax({
+url: "api/dupload",
+type: "POST",
+data: { _csrf : csrfp,name: file.previewElement.id, stat:"delete" },
+           sucess: function(data){
+           const index = attachments.indexOf(file.previewElement.id);
+if (index > -1) { // only splice array when item is found
+  array.splice(index, 1); // 2nd parameter means remove one item only
+}
+              console.log('success: ' + data);
+           },
+           error: function(data){
+              console.log('error: ' + data);
+           }
+});
+
+var _ref;
+          return (_ref = file.previewElement) != null ? _ref.parentNode.removeChild(file.previewElement) : void 0;
+       
+
+},
+           
+
+
+init:  function() {
+ //   var submitButton = document.querySelector("#send-files")
+            myDropzone = this; // closure
+/*this.on("addedfile", function(file) {
+    console.log(file.name)
+});
+   
+     this.on("success", function(data) {
+            var response = data.xhr.response;
+            console.log(this.getAcceptedFiles("name"));
+        });
+  this.on("addedfile", function(file) {
+      fileList.push(file.name);
+      files +=file.name+"|";
+     
+   // console.log(file.name);
+}); */
+}, 
+  dictDefaultMessage: "اضغط هنا لاضافة مرفقات"
+});
+
+ atDropzone = new Dropzone ('#mainfile', { // The camelized version of the ID of the form element
+
+  url: "/api/upload" ,
+  //autoProcessQueue: false,
+  headers: {
+    'X-CSRF-Token': csrfp
+  },
+  //data: {'_csrf' : csrfp},
+  paramName: "file", // The name that will be used to transfer the file
+ // params: {_csrf : csrfp},
+  maxFilesize: 2, // MB
+  addRemoveLinks: true,
+   success:function(file, response)
+        {
+        document.getElementById("viewfile").setAttribute("src", "/uploads/hridha76/"+response);
+        console.log(response)
+        file.previewElement.id = response;
+        attachments.push(response);
+        // file.name.dest = response.filename
+        },
+ removedfile: function(file) {
+         //var fileName = file.name.dest; 
+$.ajax({
+url: "api/dupload",
+type: "POST",
+data: { _csrf : csrfp,name: file.previewElement.id, stat:"delete" },
+           sucess: function(data){
+           const index = attachments.indexOf(file.previewElement.id);
+if (index > -1) { // only splice array when item is found
+  array.splice(index, 1); // 2nd parameter means remove one item only
+}
+             
+           },
+           success: function(data){
+               document.getElementById("viewfile").setAttribute("src", "");
+           },
+           error: function(data){
+              console.log('error: ' + data);
+           }
+});
+
+var _ref;
+          return (_ref = file.previewElement) != null ? _ref.parentNode.removeChild(file.previewElement) : void 0;
+       
+
+},
+           
+
+
+init:  function() {
+ //   var submitButton = document.querySelector("#send-files")
+            atDropzone = this; // closure
+/*this.on("addedfile", function(file) {
+    console.log(file.name)
+});
+   
+     this.on("success", function(data) {
+            var response = data.xhr.response;
+            console.log(this.getAcceptedFiles("name"));
+        });
+  this.on("addedfile", function(file) {
+      fileList.push(file.name);
+      files +=file.name+"|";
+     
+   // console.log(file.name);
+}); */
+}, 
+  dictDefaultMessage: "اضغط هنا لاضافة مرفقات"
+});
+
+
+});
+
+
+
+$("#dashboard-breadcrumb-item").text(" ارسال كتاب");
+
+  //CKEDITOR.replace( 'editor1' );
+  //$('#summernote').Editor();
+  //$('#summernote').Editor("setText", "Hello");
+$( "#sendsy" ).click(function() {
+//alert(gsess);
+ toid = $("#to_id").val();
+ emailcc = $("#emailCc").val();
+ to_id = $("#to_id").val();
+ subject = $("#subject").val();
+ body = $("#editor1").val();
+$.ajax({                                      
+      url: 'save-data.php',              
+      type: "post",          
+      data: "toid="+toid+"&emailcc="+emailcc+"&subject="+subject+"&body="+body+"&emid="+my_id+"&to_id="+to_id,                
+      beforeSend: function() {
+          //$('#current_page').append("loading..");
+          },
+      success: function(e) {
+         //console.log(e); 
+       $.confirm({
+            title: 'ملاحظة!',
+            content: 'تم ارسال الكتاب بنجاح',
+            buttons: {
+                cancel: {
+                    text: 'موافق',
+                    btnClass: 'btn-success',
+                    action: function () {
+                }
+                },
+                sendanother: {
+                    text: 'ارسال كتاب اخر',
+                    btnClass: 'btn-warning',
+                    keys: ['enter', 'shift'],
+                    action: function(){
+                        load_inside('./mail-compose.html','xp-contentbar');
+                    }
+                },
+                gohome: {
+                    text: 'الصفح الرئيسية',
+                    btnClass: 'btn-danger',
+                    keys: ['enter', 'shift'],
+                    action: function(){
+                        load_inside('./home.html','xp-contentbar');
+                    }
+                }
+            }
+        });  
+       } 
+   });
+});
+
+// Multiple select
+ $( "#to_name" ).autocomplete({
+    
+    source: function( request, response ) {
+                
+      var searchText = extractLast(request.term);
+      $.ajax({
+         url: "api/search",
+         type: 'post',
+         dataType: "json",
+         data: {
+           search: searchText,
+           _csrf : csrfp
+         },
+         success: function( data ) {
+            
+           response( data );
+           //console.log(data);
+         }
+       });
+    },
+    select: function( event, ui ) {
+        var terms = split( $('#to_name').val() );
+                
+        terms.pop();
+                
+        terms.push( ui.item.label );
+                
+        terms.push( "" );
+        $('#to_name').val(terms.join( ", " ));
+
+        // Id
+        terms = split( $('#to_id').val() );
+        //console.log(terms);        
+        terms.pop();
+                
+        terms.push( ui.item.value );
+                
+        terms.push( "" );
+        $('#to_id').val(terms.join( ", " ));
+
+        return false;
+     }
+           
+ });
+ function split( val ) {
+   return val.split( /,\s*/ );
+}
+function extractLast( term ) {
+   return split( term ).pop();
+}
+
+});
+
+});         
+
+</script>                    

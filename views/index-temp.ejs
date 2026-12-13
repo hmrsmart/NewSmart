@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+	<head>
+ 
+		<meta charset="UTF-8">
+		<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
+		<meta content="DayOne - It is one of the Major Dashboard Template which includes - HR, Employee and Job Dashboard. This template has multipurpose HTML template and also deals with Task, Project, Client and Support System Dashboard." name="description">
+		<meta content="Spruko Technologies Private Limited" name="author">
+		<meta name="keywords" content="admin dashboard, dashboard ui, backend, admin panel, admin template, dashboard template, admin, bootstrap, laravel, laravel admin panel, php admin panel, php admin dashboard, laravel admin template, laravel dashboard, laravel admin panel">
+
+		
+		<title>جامعة تكنولوجيا المعلومات والاتصالات الذكية</title>
+
+		<link rel="icon" href="images/uoitc-128.png" type="image/x-icon">
+
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+	
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/css-rtl/style.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/animated/animated.css" rel="stylesheet">
+
+		
+        <link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/css-rtl/sidemenu.css" rel="stylesheet">
+
+		 
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/p-scrollbar/p-scrollbar.css" rel="stylesheet">
+
+		
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/icons/icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+		
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/sidebar/sidebar.css" rel="stylesheet">
+
+		
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/vanilla-calendar.min.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/select2/select2.min.css" rel="stylesheet">
+        
+<link href="https://cdn.jsdelivr.net/npm/@weavy/dropin-js/dist/weavy-dropin.css" rel="stylesheet" crossorigin="anonymous" />
+
+    
+
+    
+   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />  
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" />      
+ <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.bootstrap5.min.css" />   
+ 
+    
+  <link rel="stylesheet" href="https://cdn.datatables.net/select/1.3.1/css/select.dataTables.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.5/css/responsive.dataTables.css" />
+    
+<script src="https://cdn.jsdelivr.net/npm/@weavy/dropin-js/dist/weavy-dropin.js"></script>
+		
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+	
+	</head>
+
+	<body id="htmlpage" class="app sidebar-mini" id="index1">
+
+		<div id="global-loader">
+			<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/svgs/loader.svg" alt="loader">
+		</div>
+
+		<div id="global-page" class="page">
+			<div class="page-main">
+
+                
+				<aside class="app-sidebar">
+					<div class="app-sidebar__logo">
+						
+					</div>
+					<div class="app-sidebar3">
+						<div class="app-sidebar__user">
+							<div class="dropdown user-pro-body text-center">
+								<div class="user-pic">
+									<img src="<%= user.picture %>" alt="user-img" class="avatar-xxl rounded-circle mb-1">
+								</div>
+								<div class="user-info">
+									<h5 class="user-name mb-2"><%= user.name %></h5>
+                         
+									<span class="text-muted app-sidebar__user-name text-sm">Web Designer</span>
+                                <div id='contdiv'></div>
+								</div>
+							</div>
+						</div>
+						<ul id="myasid" class="side-menu">
+                         
+						</ul>
+					</div>
+				</aside>
+				
+
+				<div class="app-content main-content">
+					<div class="side-app">
+
+                        
+						<div class="app-header header">
+							<div class="container-fluid">
+								<div class="d-flex">
+									<a class="header-brand" href="javascript:renderPage('/')">
+										<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/brand/logo.png" class="header-brand-img desktop-lgo" alt="Dayonelogo">
+										<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/brand/logo-white.png" class="header-brand-img dark-logo" alt="Dayonelogo">
+										<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/brand/favicon.png" class="header-brand-img mobile-logo" alt="Dayonelogo">
+										<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/brand/favicon1.png" class="header-brand-img darkmobile-logo" alt="Dayonelogo">
+									</a>
+									<div class="app-sidebar__toggle" data-toggle="sidebar">
+										<a class="open-toggle">
+											<i class="feather feather-menu"></i>
+										</a>
+										<a class="close-toggle" href="javascript:renderPage('#')">
+											<i class="feather feather-x"></i>
+										</a>
+									</div>
+									<div class="mt-0">
+										<form class="form-inline">
+											<div class="search-element">
+												<input type="search" class="form-control header-search" placeholder="Search…" aria-label="Search" tabindex="1">
+												<button class="btn btn-primary-color">
+													<i class="feather feather-search"></i>
+												</button>
+											</div>
+										</form>
+									</div>
+									<div class="d-flex order-lg-2 my-auto mr-auto">
+										<a class="nav-link my-auto icon p-0 nav-link-lg d-xl-none navsearch" href="javascript:renderPage('#')" data-toggle="search">
+											<i class="feather feather-search search-icon header-icon"></i>
+										</a>
+										<div class="dropdown header-flags">
+											<a class="nav-link icon" data-toggle="dropdown">
+												<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/flags/flag-png/united-states-of-america.png" class="h-24" alt="img">
+											</a>
+											<div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow animated">
+												<a href="javascript:renderPage('#')" class="dropdown-item d-flex "> <span class="avatar  mr-3 align-self-center bg-transparent"><img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/flags/iq.svg" alt="img" class="h-24"></span>
+													<div class="d-flex"> <span class="my-auto">عربي</span> </div>
+												</a>
+												<a href="javascript:renderPage('#')" class="dropdown-item d-flex"> <span class="avatar  mr-3 align-self-center bg-transparent"><img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/flags/flag-png/united-states-of-america.png" alt="img" class="h-24"></span>
+													<div class="d-flex"> <span class="my-auto">English</span> </div>
+												</a>
+												
+											</div>
+										</div>
+										<div class="dropdown header-fullscreen">
+											<a class="nav-link icon full-screen-link">
+												<i class="feather feather-maximize fullscreen-button fullscreen header-icons"></i>
+												<i class="feather feather-minimize fullscreen-button exit-fullscreen header-icons"></i>
+											</a>
+										</div>
+										<div class="dropdown header-message">
+											<a class="nav-link icon" data-toggle="dropdown">
+												<i class="feather feather-mail header-icon"></i>
+												<span class="badge badge-success side-badge">5</span>
+											</a>
+											<div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow  animated">
+												<div class="header-dropdown-list message-menu" id="message-menu">
+													<a class="dropdown-item border-bottom" href="javascript:renderPage('#')">
+														<div class="d-flex align-items-center">
+															<div class="">
+																<span class="avatar avatar-md brround align-self-center cover-image" data-image-src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/users/1.jpg"></span>
+															</div>
+															<div id="tokenarea" class="d-flex">
+																<div class="pl-3">
+																	<h6 class="mb-1">Jack Wright</h6>
+																	<p class="fs-13 mb-1">All the best your template awesome</p>
+																	<div class="small text-muted">
+																		3 hours ago
+																	</div>
+																</div>
+															</div>
+														</div>
+													</a>
+													<span id="mytoken"></span>
+													<a class="dropdown-item border-bottom" href="javascript:renderPage('#')">
+														<div class="d-flex align-items-center">
+															<div class="">
+																<span class="avatar avatar-md brround align-self-center cover-image" data-image-src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/users/3.jpg"></span>
+															</div>
+															<div class="d-flex">
+																<div class="pl-3">
+																	<h6 class="mb-1">Blake Walker</h6>
+																	<p class="fs-13 mb-1">Just created a new blog post</p>
+																	<div class="small text-muted">
+																		45 mintues ago
+																	</div>
+																</div>
+															</div>
+														</div>
+													</a>
+													<a class="dropdown-item border-bottom" href="javascript:renderPage('#')">
+														<div class="d-flex align-items-center">
+															<div class="">
+																<span class="avatar avatar-md brround align-self-center cover-image" data-image-src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/users/4.jpg"></span>
+															</div>
+															<div class="d-flex">
+																<div class="pl-3">
+																	<h6 class="mb-1">Fiona Morrison</h6>
+																	<p class="fs-13 mb-1">Added new comment on your photo</p>
+																	<div class="small text-muted">
+																		2 days ago
+																	</div>
+																</div>
+															</div>
+														</div>
+													</a>
+													<a class="dropdown-item border-bottom" href="javascript:renderPage('#')">
+														<div class="d-flex align-items-center">
+															<div class="">
+																<span class="avatar avatar-md brround align-self-center cover-image" data-image-src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/users/6.jpg"></span>
+															</div>
+															<div class="d-flex">
+																<div class="pl-3">
+																	<h6 class="mb-1">Stewart Bond</h6>
+																	<p class="fs-13 mb-1">Your payment invoice is generated</p>
+																	<div class="small text-muted">
+																		3 days ago
+																	</div>
+																</div>
+															</div>
+														</div>
+													</a>
+												</div>
+												<div class=" text-center p-2">
+													<a href="javascript:renderPage('#')" class="">See All Messages</a>
+												</div>
+											</div>
+										</div>
+										<div class="dropdown header-notify">
+											<a class="nav-link icon" data-toggle="sidebar-left" data-target=".sidebar-left">
+												<i class="feather feather-bell header-icon"></i>
+												<span id="not-bell"></span>
+											</a>
+										</div>
+										<div class="dropdown profile-dropdown">
+											<a href="javascript:renderPage('#')" class="nav-link pl-1 pr-0 leading-none" data-toggle="dropdown">
+												<span>
+													<img src="<%= user.picture %>" alt="img" class="avatar avatar-md bradius">
+												</span>
+											</a>
+											<div class="dropdown-menu dropdown-menu-left dropdown-menu-arrow animated">
+												<div class="p-3 text-center border-bottom">
+													<a href="javascript:renderPage('#')" class="user-name text-center user pb-0 font-weight-bold"><%= user.name %></a>
+													<p class="text-center user-semi-title"><%= user.posission %></p>
+												</div>
+												<a class="dropdown-item d-flex" href="javascript:renderPage('#')">
+													<i class="feather feather-user ml-3 fs-16 my-auto"></i>
+													<div class="mt-1">الملف الشخصي</div>
+												</a>
+												<a class="dropdown-item d-flex" href="javascript:renderPage('#')">
+													<i class="feather feather-settings ml-3 fs-16 my-auto"></i>
+													<div class="mt-1">الاعدادات</div>
+												</a>
+												<a class="dropdown-item d-flex" href="javascript:renderPage('#')">
+													<i class="feather feather-mail ml-3 fs-16 my-auto"></i>
+													<div class="mt-1">الرسائل</div>
+												</a>
+												<a class="dropdown-item d-flex" href="javascript:renderPage('#')" data-toggle="modal" data-target="#changepasswordnmodal">
+													<i class="feather feather-edit-2 ml-3 fs-16 my-auto"></i>
+													<div class="mt-1">تغيير كلمة السر</div>
+												</a>
+                                            <form action="/logout" method="post">
+                                            <a class="dropdown-item d-flex" onclick="javascript:this.parentNode.submit()">
+													<i class="feather feather-power ml-3 fs-16 my-auto"></i>
+													<div class="mt-1">تسجيل الخروج</div>
+												</a>
+							<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+						</form>
+												
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+                    
+                         <div id="mycontent"></div>
+                    
+					</div>
+				</div>
+			</div>
+
+            
+			<footer class="footer">
+				<div class="container">
+					<div class="row align-items-center flex-row-reverse">
+						<div class="col-md-12 col-sm-12 mt-3 mt-lg-0 text-center">
+							جميع الحقوق محفوظة لصالح جامعة تكنولوجيا المعلومات والاتصالات, المصمم حسين محمد رضا © 2022
+						</div>
+					</div>
+				</div>
+			</footer>
+			
+
+            
+		<div class="sidebar sidebar-left sidebar-animate">
+				<div class="card-header border-bottom pb-5">
+					<h4 class="card-title">الاشعارات </h4>
+					<div class="card-options">
+						<a class="btn btn-sm btn-icon btn-light  text-primary" data-toggle="sidebar-left" data-target=".sidebar-left"><i class="feather feather-x"></i> </a>
+					</div>
+				</div>
+				<ul id="notifications" class="">
+                <li class="item">
+                </li>
+			</ul>
+			
+
+            
+			
+			<div class="modal fade" id="changepasswordnmodal">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Change Password</h5>
+							<button class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="form-group">
+								<label class="form-label">New Password</label>
+								<input type="password" class="form-control" placeholder="password" value="">
+							</div>
+							<div class="form-group">
+								<label class="form-label">Confirm New Password</label>
+								<input type="password" class="form-control" placeholder="password" value="">
+							</div>
+						</div>
+						<div class="modal-footer">
+							<a href="javascript:renderPage('#')" class="btn btn-outline-primary" data-dismiss="modal">Close</a>
+							<a href="javascript:renderPage('#')" class="btn btn-primary">Confirm</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+
+
+		</div>
+      
+		<a href="#top" id="back-to-top"><span class="feather feather-chevrons-up"></span></a>
+
+		
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/moment/moment.js"></script>
+
+		
+		<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/sweetalert.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/bootstrap/popper.min.js" defer></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/bootstrap/js/bootstrap.min.js" defer></script>
+        
+        <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+        
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/vertical-scroll/jquery.bootstrap.newsbox.js" defer></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/vertical-scroll/vertical-scroll.js" defer></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/othercharts/jquery.sparkline.min.js" defer></script>
+        
+       <script type="javascript" src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/dist/js/pignose.calendar.full.min.js" defer></script>
+		
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/excelexportjs.js" defer></script>
+		
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/circle-progress/circle-progress.min.js" defer></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/p-scrollbar/p-scrollbar.js" defer></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/p-scrollbar/p-scroll1.js" defer></script>
+
+		
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/sidebar/sidebar-rtl.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/vanilla-calendar.min.js"></script>
+		
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/select2/select2.full.min.js" defer></script>
+
+        
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/sidemenu/sidemenu.js" defer></script>        
+	
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js" ></script> 
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js" defer></script>        
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.bootstrap5.min.js" ></script>
+ 
+        
+<script src="https://cdn.datatables.net/select/1.3.1/js/dataTables.select.js" ></script>
+<script src="https://cdn.datatables.net/responsive/2.2.5/js/dataTables.responsive.js" ></script>
+<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/dataTables.altEditor.free.js" ></script>
+        
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/custom.js" defer></script>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js"></script>
+    
+<script src="myfunctions.js"></script> 
+<div class="modal fade" id="leaveapplictionmodal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">طلب اجازة</h5>
+						</div>
+						<div class="modal-body">
+							<div class="table-responsive">
+								<table class="table mb-0">
+									<tbody>
+										<tr>
+											<td class="font-weight-semibold">نوع الاجازة </td>
+											<td>:</td>
+											<td><div id="xltype"></div></td>
+										</tr>
+										<tr>
+											<td class="font-weight-semibold">التاريخ</td>
+											<td>:</td>
+											<td><div id="xstarting_at"></div></td>
+										</tr>
+										<tr>
+											<td class="font-weight-semibold">عدد الايام</td>
+											<td>:</td>
+											<td><div id="xdays"></div></td>
+										</tr>
+										<tr>
+											<td class="font-weight-semibold">السبب</td>
+											<td>:</td>
+											<td><div id="xreason"></div></td>
+										</tr>
+										<tr>
+											<td class="font-weight-semibold">تم تقديمها بتاريخ</td>
+											<td>:</td>
+											<td><div id="xdateadd"></div></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div id="xfooter" class="modal-footer">
+						</div>
+					</div>
+				</div>
+			</div>
+        <div class="modal fade" id="modaldemo8" tabindex="-1" data-bs-backdrop="static" aria-modal="true">
+											<div class="modal-dialog modal-dialog-centered text-center" role="document">
+                    <div class="modal-content modal-content-demo">
+                        <div class="modal-header">
+                            <h6 class="modal-title">يرجى اختيار اسمك ادناه</h6>
+                        </div>
+                        <div class="modal-body">
+								<div class="card">
+									<div class="card-body">
+												<div class="form-group">
+													<label for="exampleInputEmail1" class="form-label">اسم الموظف</label>
+													<input type="text" class="form-control" id="empname" placeholder="اختر اسمك">
+                                                <ul id="ul98">
+                                                </ul>
+												</div>
+												<div class="form-group">
+													<input type="hidden" id="empname-id">
+												</div>
+											
+									</div>
+								</div>
+							
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="linkme()" class="btn btn-primary" data-bs-dismiss="modal">تاكيد الاسم</button>
+                        </div>
+                    </div>
+                </div>
+</div>
+<script>
+linked = '<%= user.linked %>';
+$( document ).ready(function() {
+//console.log(linked)
+//if (1 != 1){
+if (linked != 1){
+
+$('#modaldemo8').modal('toggle');
+
+ //   $( "#empname" ).autocomplete({
+ //     source: api/links/
+ //   });
+
+$( "#empname" ).autocomplete({
+      minLength: 0,
+      source: "api/links/",
+      appendTo : $('#modaldemo8'),
+      focus: function( event, ui ) {
+        $( "#empname" ).val( ui.item.label );
+        return false;
+      },
+      select: function( event, ui ) {
+        $( "#empname" ).val( ui.item.label );
+        $( "#empname-id" ).val( ui.item.value );
+ 
+        return false;
+      }
+    })
+}
+});
+
+function linkme(){
+myid = $( "#empname-id" ).val();
+$.ajax({
+                       url: '/api/up-data',
+                       type: 'POST',    
+                       data: { 'tbl' : '7', 'myid' : myid, _csrf : csrfp },
+                       
+                       success: function(arr) {
+                       console.log(arr);
+                       if(arr == 'تم تحديث البيانات'){
+                       alert('يرجى الخروج واعادة تسجيل الدخول من جديد')
+                       }
+                       },
+                       error: function(err) {
+                       console.log(err);
+                       }
+});
+}
+csrfp = '<%= csrfToken %>';
+my_id = 'myid';
+my_name = 'my_name';
+//console.log("my_name is : "+my_name);
+function testchange(id,lvid){
+
+//console.log(lvid)
+
+$.ajax({
+                       url: '/api/get-data',
+                       type: 'POST',
+                       dataType : "JSON",        
+                       data: { 'tbl' : '7', 'id' : lvid, _csrf : csrfp },
+                       
+                       success: function(arr) {
+                       
+                       modata = (arr)
+                       let types = [];
+            types[1] = 'نصف يوم';
+            types[2] = 'اعتيادية';
+            types[3] = 'مرضية';
+            types[4] = 'امومة';
+            types[5] = 'عطلة صيفية';
+            types[6] = 'دون راتب';
+            types[7] = 'اخرى';
+            typ = types[modata[0].leavetype];
+                       
+ butons = `<a class="btn btn-primary" data-bs-dismiss="modal">اغلاق</a>
+                        <button onclick="ldis(`+modata[0].id+`,`+1+`,`+modata[0].days+`)" type="button" class="btn btn-success" data-bs-dismiss="modal">موافق</button>
+      <button onclick="ldis(`+modata[0].id+`,`+2+`)" type="button" class="btn btn-danger" data-bs-dismiss="modal">غيرموافق</button>`
+                       $('#xltype').html(typ) 
+                       $('#xstarting_at').html(moment(new Date(modata[0].starting_at)).format('D/MM/YYYY'))
+                       
+                       $('#xfooter').html(butons);
+                       $('#xdays').html(modata[0].days)
+                       $('#xreason').html(modata[0].reason)
+                       $('#xdateadd').html(moment(new Date(modata[0].time_added)).format('D/MM/YYYY'))
+                       $.ajax({
+                       url: '/api/up-data',
+                       type: 'POST',
+                       dataType : "JSON",        
+                       data: { 'tbl' : '6', 'id' : id, _csrf : csrfp },
+                       
+                       success: function(arr) {
+                       }, error: function(err) {
+                       }
+                       })
+$('#leaveapplictionmodal').modal('toggle');
+                      
+                       },
+                       error: function(err) {
+                       //console.log(err);
+                       }
+});
+
+}
+function ldis(lvid,dis,days){
+$.ajax({
+                       url: '/api/up-data',
+                       type: 'POST',
+                       dataType : "JSON",        
+                       data: { 'tbl' : '5', 'id' : lvid, 'dis' : dis, 'days' : days, _csrf : csrfp },
+                       
+                       success: function(arr) {
+console.log(arr);
+                       },
+                       error: function(err) {
+                       //console.log(err);
+                       }
+});
+}
+//importScripts('https://www.gstatic.com/firebasejs/9.2.0/firebase-app.js');
+//importScripts('https://www.gstatic.com/firebasejs/9.2.0/firebase-messaging.js');
+// Initialize the Firebase app in the service worker by passing in
+// your app's Firebase config object.
+// https://firebase.google.com/docs/web/setup#config-object
+//  var messaging;  
+//    if(!messaging){
+//    firebase.initializeApp({
+//  apiKey: "AIzaSyBC8-ABWOam5kX7ZNEdqabBAT9i5-v9IqQ",
+//  authDomain: "fir-basic-d9b19.firebaseapp.com",
+//  databaseURL: "https://fir-basic-d9b19-default-rtdb.firebaseio.com",
+//  projectId: "fir-basic-d9b19",
+//  storageBucket: "fir-basic-d9b19.appspot.com",
+//  messagingSenderId: "377591484112",
+//  appId: "1:377591484112:web:4bbe5ddaa41b411aded8d5",
+//  measurementId: "G-XQL6K8Z0W4"
+//});
+//
+//    const messaging = firebase.messaging();
+//     messaging
+//     .requestPermission()
+//     .then(function () {
+//        // console.log("Notification Permission");
+//       //$("#headerid").text("Notification Permission");
+//         return messaging.getToken();
+//     })
+//     .then(function (token) {
+//         console.log("Token : "+token);
+
+function notify(id,mydata){
+      
+//console.log(id);
+        note1 = `<li class="item">
+        <div onclick="testchange('`+id+`','`+mydata.url+`');$(this).remove();" id='`+id+`' class="list-group-item  align-items-center border-0">
+<div class="d-flex">
+							<span class="avatar avatar-lg brround ml-3" style="background-image: url(`+mydata.icon+`)"></span>
+							<div class="mt-1">
+								<a class="action-btns1">`+mydata.name+` <span id="mbody" class="text-muted font-weight-normal">`+mydata.title+`</span></a>
+								<span class="clearfix"></span>
+                                <span id="mbody" class="text-muted font-weight-normal">`+mydata.body+`</span></a>
+								<span class="clearfix"></span>
+								<span class="text-muted fs-13 mr-auto"><i class="mdi mdi-clock text-muted ml-1"></i>`+moment(new Date(mydata.time)).format('D/MM/YYYY@hh:mm')+`</span>
+							</div>
+							<div class="mr-auto">
+								<a href="javascript:renderPage('')" class="mr-0 option-dots" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+									<span class="feather feather-more-horizontal"></span>
+								</a>
+								<ul class="dropdown-menu dropdown-menu-left" role="menu">
+									<li><a href="javascript:renderPage('#')"><i class="feather feather-eye ml-2"></i>View</a></li>
+									<li><a href="javascript:renderPage('#')"><i class="feather feather-plus-circle ml-2"></i>Add</a></li>
+									<li><a href="javascript:renderPage('#')"><i class="feather feather-trash-2 ml-2"></i>Remove</a></li>
+									<li><a href="javascript:renderPage('#')"><i class="feather feather-settings ml-2"></i>More</a></li>
+								</ul>
+							</div>
+						</div>
+</div>
+</li>`				
+       // console.log(moment(new Date(mydata.time)).format('D/MM/YYYY-hh:mm')); 
+        
+        $('#notifications').append(note1);
+         $('#not-bell').addClass("bg-dot")
+        
+           Notification.requestPermission().then (perm =>{
+     console.log(perm)
+     if(perm === 'granted'){
+       new Notification(mydata.name+'\n'+mydata.title, {
+    body:mydata.body,
+    //tag:mydata.message,
+    icon:mydata.icon
+  })  
+     }
+   })
+newlist = `<li class="item">
+											<div class="card p-4 ">
+												<div class="d-flex">
+													<img src="`+mydata.icon+`" alt="img" class="avatar avatar-md bradius me-3">
+													<div class="me-3 mt-0 mt-sm-1 d-block">
+														<h6 class="mb-1">`+mydata.name+`</h6>
+														<span class="clearfix"></span>
+														<small>`+mydata.title+`</small>
+													</div>
+													`+mydata.body+`
+												</div>
+											</div>
+                                    </li>`;
+$('#activities').append(newlist);
+}
+
+         var source = new EventSource('/api/push');
+        source.onmessage = function(e) {
+        //console.log('--- %o',e.data);
+        //console.log(e.data)
+        mydata = JSON.parse(e.data)
+        id = mydata.id
+        notify(id,mydata);
+          //document.getElementById('contdiv').innerHTML= '<h1>${mydata.name}</h1>';
+        }
+
+$.ajax({
+                       url: 'api/notifications',
+                       type: 'POST',
+                       dataType : "JSON",        
+                       data: {_csrf : csrfp },
+                       
+                       success: function(arr) {
+                      // data = JSON.parse(arr); 
+                     
+arr.forEach(myFunction);
+
+function myFunction(value, index, array) {
+//console.log(value);
+data = JSON.parse(value.data); 
+notify(value.id,data);
+//  txt += value + "<br>";
+}
+                       
+                       },
+                       error: function(err) {
+                       console.log(err);
+                       }
+});
+
+
+//                       $.ajax({
+//                                              url: 'api/fcm',
+//                                              type: 'POST',
+//                                              dataType : "JSON",        
+//                                              data: { token : token, _csrf : csrfp1 },
+//                                              
+//                                              success: function(arr) {
+//                                              //var data = $.parseJSON(arr); 
+//                                              console.log(arr);
+//                                              },
+//                                              error: function(err) {
+//                                              console.log(err);
+//                                              }
+//                       });
+//
+//       //$("#tokenarea").text(token);
+//         
+//     })
+//     .catch(function (reason) {
+//       swal(reason, {icon: "warning"});
+//        // $("#tokenarea").text(reason);
+//     });
+//    
+//    messaging.onMessage(function (payload) {
+//  //$("#headerid").text(payload.notification.body);
+//  swal(payload.notification.title, payload.notification.body, {icon: "success"});
+//    //console.log(payload.notification.body);
+//});
+//
+//window.onhashchange = function(){
+//console.log(window.location.hash)
+//}
+$.cachedScript( "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/ej2.min_large.js").done(function( script, textStatus ) {
+ej.base.registerLicense('Mgo+DSMBaFt/QHRqVVhjVFpFdEBBXHxAd1p/VWJYdVt5flBPcDwsT3RfQF5jSHxRdkJmWnteeXxXQA==;Mgo+DSMBPh8sVXJ0S0J+XE9HflRDX3xKf0x/TGpQb19xflBPallYVBYiSV9jS31Td0dhWXhbc3BVT2lZVw==;ORg4AjUWIQA/Gnt2VVhkQlFadVdJXGFWfVJpTGpQdk5xdV9DaVZUTWY/P1ZhSXxQdkRhW39ZdXdRR2BcWUI=;OTgzMzE3QDMyMzAyZTM0MmUzMG9nQzVQdENhaWJnb0V4ZkdqOTdrZFhLRkJIM1I3WndId0h0c21VWTZhR3c9;OTgzMzE4QDMyMzAyZTM0MmUzMER2MEZPbCtJeURCSnJJdlFKTEpTMjBlVEN1eWRWWFBPR2FsZkxlMEw1MlU9;NRAiBiAaIQQuGjN/V0Z+WE9EaFxKVmJLYVB3WmpQdldgdVRMZVVbQX9PIiBoS35RdUViW31ed3FWQmFcVkxx;OTgzMzIwQDMyMzAyZTM0MmUzME0wVnljUHluM20wc3AvcE9UYW5CRTArenlRNlZoYnJHYWpIY1Y2Ulp5eTg9;OTgzMzIxQDMyMzAyZTM0MmUzMGtVRmV1YThsM3VDaWNEREhLM3ZLZWoyL3lBcjJRRCszajlYRjRuVzJVRTQ9;Mgo+DSMBMAY9C3t2VVhkQlFadVdJXGFWfVJpTGpQdk5xdV9DaVZUTWY/P1ZhSXxQdkRhW39ZdXdRR2FYU0c=;OTgzMzIzQDMyMzAyZTM0MmUzMG5STThJa0VqdDNmM2x1NmN5NWI3Y3hQZzQ2c3VlOE9rTm03MkhwU2FBZGc9;OTgzMzI0QDMyMzAyZTM0MmUzMEVlbnkxeXhsV1R3SXhpUFJPSEk5MFJzaGxCeEJSNUdHdW81ZW1ncnFFcWM9;OTgzMzI1QDMyMzAyZTM0MmUzME0wVnljUHluM20wc3AvcE9UYW5CRTArenlRNlZoYnJHYWpIY1Y2Ulp5eTg9'); 
+console.log('syncfusion loaded');
+})
+//
+//const DISCOVERY_DOC = 'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest';
+//      $.cachedScript( "https://apis.google.com/js/api.js", "https://accounts.google.com/gsi/client").done(function( script, textStatus ) {
+//
+//        gapi.load('client', intializeGapiClient);
+//
+//              async function intializeGapiClient() {
+//                
+//        gapi.client.setToken({access_token:mysessionProvider})
+//     await gapi.client.init({discoveryDocs: [DISCOVERY_DOC],})
+//       
+//      }
+//
+//
+//  function gapiLoaded(){
+//console.log('gapiLoaded')   
+// }
+//
+// function gisLoaded(){
+// console.log('gisLoaded')  
+// }       
+//      });
+//
+//     async function listFiles() {
+//       // accessToken1 = gapi.client.getToken().access_token;
+//      //console.log(gapi.client.getToken());
+//      
+//        let response;
+//        try {
+//          response = await gapi.client.drive.files.list({
+//            'pageSize': 10,
+//            'fields': 'files(id, name)',
+//          });
+//        } catch (err) {
+//          document.getElementById('content').innerText = "يرجى تسجيل الخروج واعادة تسجيل الدخول من جديد";
+//          return;
+//        }
+//        const files = response.result.files;
+//        if (!files || files.length == 0) {
+//          document.getElementById('content').innerText = 'No files found.';
+//          return;
+//        }
+//        // Flatten to string to display
+//        const output = files.reduce(
+//            (str, file) => `${str}${file.name} (${file.id}\n`,
+//            'Files:\n');
+//        document.getElementById('content').innerText = output;
+//      }
+
+
+//const mySubscription = _supabase
+//  .channel('public:user')
+//  .on('postgres_changes', { event: 'insert', schema: 'public', table: 'notifications' }, (payload) =>{
+//    console.log('Change received!', payload.new['body'])
+//  })
+//  .subscribe()
+
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+}
+    </script>    
+        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+	</body>
+</html>

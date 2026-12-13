@@ -1,0 +1,389 @@
+
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/css/dataTables.bootstrap4.min-rtl.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet">
+
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/bootstrap-timepicker/bootstrap-timepicker.css" rel="stylesheet">
+
+	<div class="page-header d-xl-flex d-block">
+							<div class="page-leftheader">
+								<h4 class="page-title">Attendance</h4>
+							</div>
+							<div class="page-leftheader mr-md-auto">
+								<div class="d-flex align-items-end flex-wrap my-auto left-content breadcrumb-left">
+									<div class="btn-list">
+										<a href="javascript:renderPage('hr-attmark')" class="btn btn-primary ml-3">Mark Attendance</a>
+										<button class="btn btn-light" data-toggle="tooltip" data-placement="top" title="E-mail"> <i class="feather feather-mail"></i> </button>
+										<button class="btn btn-light" data-placement="top" data-toggle="tooltip" title="Contact"> <i class="feather feather-phone-call"></i> </button>
+										<button class="btn btn-primary" data-placement="top" data-toggle="tooltip" title="Info"> <i class="feather feather-info"></i> </button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="hrattview-buttons">
+							<a href="javascript:renderPage('#')" class="active">Attendance Overview</a>
+							<a href="javascript:renderPage('hr-attuser')" class="mr-5">Attendance By User</a>
+						</div>
+						<div class="row">
+						<script id="template" type="text/x-template">
+							<div class="col-xl-12 col-md-12 col-lg-12">
+								<div class="card">
+									<div class="card-body">
+										<div class="row mt-5">
+											<div class="col-md-6 col-lg-3">
+												<div class="form-group">
+													<label class="form-label">اسم الموظف:</label>
+													<select class="form-control custom-select select2" data-placeholder="اختر موظف">
+														<option label="اختر موظف"></option>
+														<option value="${empno}">${empname}</option>
+													</select>
+												</div>
+											</div>
+												</div>
+											</div>
+											<div class="col-md-6 col-lg-3">
+												<div class="form-group">
+													<label class="form-label">Month:</label>
+													<select class="form-control custom-select select2" data-placeholder="Select Month">
+														<option label="Select Month"></option>
+														<option value="1">January</option>
+														<option value="2">February</option>
+														<option value="3">March</option>
+														<option value="4">April</option>
+														<option value="5">May</option>
+														<option value="6">June</option>
+														<option value="7">July</option>
+														<option value="8">August</option>
+														<option value="9">September</option>
+														<option value="10">October</option>
+														<option value="11">November</option>
+														<option value="12">December</option>
+													</select>
+												</div>
+											</div>
+											<div class="col-md-6 col-lg-3">
+												<div class="form-group">
+													<label class="form-label">Year:</label>
+													<select class="form-control custom-select select2" data-placeholder="Select Year">
+														<option label="Select Year"></option>
+														<option value="1">2024</option>
+														<option value="2">2023</option>
+														<option value="3">2022</option>
+														<option value="4">2021</option>
+														<option value="5">2020</option>
+														<option value="6">2019</option>
+														<option value="7">2018</option>
+														<option value="8">2017</option>
+														<option value="9">2016</option>
+														<option value="10">2015</option>
+														<option value="11">2014</option>
+														<option value="12">2013</option>
+														<option value="13">2012</option>
+														<option value="14">2011</option>
+														<option value="15">2019</option>
+														<option value="16">2010</option>
+													</select>
+												</div>
+											</div>
+											<div class="col-md-6 col-lg-3">
+												<div class="form-group mt-5">
+													<a href="javascript:renderPage('#')" class="btn btn-primary btn-block">Search</a>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body">
+										<div class="d-flex mb-6 mt-5">
+											<div class="mr-3">
+												<label class="form-label">Note:</label>
+											</div>
+											<div>
+												<span class="badge badge-success-light mr-2"><i class="feather feather-check-circle text-success"></i> ---> Present</span>
+												<span class="badge badge-danger-light mr-2"><i class="feather feather-x-circle text-danger"></i> ---> Absent</span>
+												<span class="badge badge-warning-light mr-2"><i class="fa fa-star text-warning"></i> ---> Holiday</span>
+												<span class="badge badge-orange-light mr-2"><i class="fa fa-adjust text-orange"></i>  ---> Half Day</span>
+											</div>
+										</div>
+<div class="table-responsive hr-attlist">										
+<table class="table  table-vcenter text-nowrap table-bordered border-bottom">
+												<thead>
+													<tr>
+														<th class="border-bottom-0">اسم الموظف</th>
+														<th class="border-bottom-0 w-5">1</th>
+														<th class="border-bottom-0 w-5">2</th>
+														<th class="border-bottom-0 w-5">3</th>
+														<th class="border-bottom-0 w-5">4</th>
+														<th class="border-bottom-0 w-5">5</th>
+														<th class="border-bottom-0 w-5">6</th>
+														<th class="border-bottom-0 w-5">7</th>
+														<th class="border-bottom-0 w-5">8</th>
+														<th class="border-bottom-0 w-5">9</th>
+														<th class="border-bottom-0 w-5">10</th>
+														<th class="border-bottom-0 w-5">11</th>
+														<th class="border-bottom-0 w-5">12</th>
+														<th class="border-bottom-0 w-5">13</th>
+														<th class="border-bottom-0 w-5">14</th>
+														<th class="border-bottom-0 w-5">15</th>
+														<th class="border-bottom-0 w-5">16</th>
+														<th class="border-bottom-0 w-5">17</th>
+														<th class="border-bottom-0 w-5">18</th>
+														<th class="border-bottom-0 w-5">19</th>
+														<th class="border-bottom-0 w-5">20</th>
+														<th class="border-bottom-0 w-5">21</th>
+														<th class="border-bottom-0 w-5">22</th>
+														<th class="border-bottom-0 w-5">23</th>
+														<th class="border-bottom-0 w-5">24</th>
+														<th class="border-bottom-0 w-5">25</th>
+														<th class="border-bottom-0 w-5">26</th>
+														<th class="border-bottom-0 w-5">27</th>
+														<th class="border-bottom-0 w-5">28</th>
+														<th class="border-bottom-0 w-5">29</th>
+														<th class="border-bottom-0 w-5">30</th>
+														<th class="border-bottom-0 w-5">31</th>
+														<th class="border-bottom-0">المجموع</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>
+															<div class="d-flex">
+																<span class="avatar avatar brround ml-3" style="background-image: url(assets/images/users/1.jpg)"></span>
+																<div class="mr-3 mt-0 mt-sm-2 d-block">
+																	<h6 class="mb-1 fs-14">${empname}</h6>
+																</div>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success ">${attend[0]}</span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success ">${attend[1]}</span>
+															</div>
+														</td>
+														<td><span class="fa fa-star text-warning " data-toggle="tooltip" data-placement="top" title="جمعة"></span></td>
+														<td><span class="fa fa-star text-warning " data-toggle="tooltip" data-placement="top" title="سبت"></span></td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success ">${attend[2]}</span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success ">${attend[3]}</span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="fa fa-adjust text-orange ">${attend[4]}</span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success ">${attend[5]}</span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success ">${attend[6]}</span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td><span class="fa fa-star text-warning " data-toggle="tooltip" data-placement="top" title="Sunday"></span></td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td><span class="feather feather-x-circle text-danger "></span></td>
+														<td><span class="feather feather-x-circle text-danger "></span></td>
+														<td><span class="feather feather-x-circle text-danger "></span></td>
+														<td><span class="feather feather-x-circle text-danger "></span></td>
+														<td><span class="fa fa-star text-warning " data-toggle="tooltip" data-placement="top" title="Sunday"></span></td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td><span class="fa fa-star text-warning " data-toggle="tooltip" data-placement="top" title="Sunday"></span></td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td><span class="fa fa-star text-warning" data-toggle="tooltip" data-placement="top" title="Republic Day"></span></td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<div class="hr-listd">
+																<span class="feather feather-check-circle text-success "></span>
+															</div>
+														</td>
+														<td>
+															<h6 class="mb-0">
+																<span class="text-primary">21</span>
+																<span class="my-auto fs-8 font-weight-normal text-muted">/</span>
+																<span class="">31</span>
+															</h6>
+														</td>
+													</tr>
+													</tbody>
+													</table>
+										</div>
+									</div>
+									</script>
+								</div>
+							</div>
+						</div>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/bootstrap-timepicker/bootstrap-timepicker.js"></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/date-picker/jquery-ui.js"></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/dataTables.bootstrap4.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/dataTables.responsive.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/responsive.bootstrap4.min.js"></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/hr/hr-attlist.js"></script>
+
+ 
+    <div id="container">
+        <div id="Grid"></div>
+    </div>
+
+<script>
+var ele = document.getElementById('container');
+if(ele) {
+    ele.style.visibility = "visible";
+ }   
+
+var data = new ej.data.DataManager({
+    url: 'api/graphql',
+    adaptor: new ej.data.GraphQLAdaptor({
+        response: {
+            result: 'attendances.nodes',
+            count: 'attendances.totalCount'
+        },
+    offline: true,
+        query: `query {
+  attendances {
+    nodes {
+      empname
+      empno
+      id
+      month
+      year
+      attend
+    }
+    totalCount
+  }
+}
+`
+//    getMutation: function (action) {
+//            if (action === 'insert') {
+//            vals1 = grid.editModule.editModule.args.data;
+//                return `mutation {
+//  createEmpInfo(
+//    input: { empInfo: {empNo:${vals1.empNo}, empId:"${vals1.empId}", empNam:"${vals1.empNam}", username:"${vals1.username}", address:"${vals1.address}", birthDat:"${vals1.birthDat}"}})
+//  {
+//    clientMutationId
+//  }
+//}`;
+//            }
+//            if (action === 'update') {
+//            vals1 = grid.editModule.editModule.args.data;
+//                return `mutation {
+//  updateEmpInfo(
+//    input: {patch: {empNo:${vals1.empNo}, empId:"${vals1.empId}", empNam:"${vals1.empNam}", username:"${vals1.username}", address:"${vals1.address}", birthDat:"${vals1.birthDat}"}, id:${vals1.id}}
+//  )
+//  {
+//    clientMutationId
+//  }
+//}`;
+//            } else {
+//            console.log(value)
+////                return `mutation Remove($key: ID!, $keyColumn: String, $value: OrderInput){
+////                    deleteOrder(key: $key, keyColumn: $keyColumn, value: $value) {
+////                                OrderID, CustomerID, EmployeeID, ShipCity, ShipCountry
+////                            }
+////                            }`;
+//            }
+//        }
+    })
+})
+
+//console.log(data)
+//ej.grids.Grid.Inject(ej.grids.Page);
+    var grid = new ej.grids.Grid({
+        dataSource: data,
+//        allowPaging: true,
+//        height: 365,
+//        columns: [
+//            { field: 'OrderID', headerText: 'Order ID', width: 120, textAlign: 'Right' },
+//            { field: 'CustomerName', headerText: 'Customer Name', width: 150 },
+//            { field: 'OrderDate', headerText: 'Order Date', width: 135, format: 'yMd', textAlign: 'Right' },
+//            { field: 'Freight', width: 120, format: 'C', textAlign: 'Right' },
+//            { field: 'ShippedDate', headerText: 'Shipped Date', width: 140, format: 'yMd', textAlign: 'Right' },
+//            { field: 'ShipCountry', headerText: 'Ship Country', width: 150 }
+//        ],
+//        pageSettings: { pageCount: 4, pageSizes: true }
+    });
+
+grid.appendTo('#Grid');
+
+        </script>													

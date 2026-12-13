@@ -1,0 +1,240 @@
+		<div class="modal-dialog modal-lg" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">شريط الراتب بتاريخ : `+today+`</h5>
+							<button class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+							<div class="text-center">
+								<img src="assets/uoitc.png" class="header-brand-img" alt="جامعة تكنولوجيا المعلومات والاتصالات">
+<h2>جامعة تكنولوجيا المعلومات والاتصالات</h2>
+						</div>
+						<div class="section-to-print modal-body pt-1">
+							<div class="table-responsive mt-3 mb-3">
+								<table class="table mb-0 modal-paytable">
+									<tbody>
+										<tr>
+											<td>
+												<strong>رقم الموظف: </strong>
+												<span>`+data[0]['emp_no']+`</span>
+											</td>
+											<td class="text-right">
+												<strong>اسم الموظف: </strong>
+												<span>`+data[0]['fname']+` `+data[0]['mname']+` `+data[0]['tname']+`</span>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<strong>العنوان الوظيفي: </strong>
+												<span>`+data[0]['designation']+`</span>
+											</td>
+											<td class="text-right">
+												<strong>راتب شهر: </strong>
+												<span>`+months[date.getMonth()]+`-`+date.getFullYear()+`</span>
+											</td>
+										</tr>
+<tr>
+															<td><strong>الراتب الاسمي: </strong><span>`+data[0]['bsalary']+`</span></td>
+															<td class="text-right">
+												<strong>IBAN: </strong>
+												<span>`+data[0]['IBAN']+`</span>
+											</td>
+														</tr>
+														
+									</tbody>
+								</table>
+							</div>
+							<div class="table-responsive mt-4">
+								<table class="table text-nowrap mb-0 border">
+								   <thead>
+														<tr>
+															<th class="fs-18" rowspan="1" colspan="2">الاضافات</th>
+															<th class="fs-18" rowspan="1" colspan="2">الاستقطاعات</th>
+														</tr>
+														
+														<tr>
+															<th colspan="1">الفقرة</th>
+															<th class="border-left" colspan="1">المبلغ</th>
+															<th colspan="1">الفقرة</th>
+															<th class="border-left" colspan="1">المبلغ</th>
+														</tr>
+													</thead>
+									<tbody>
+										<tr>
+											<td class="p-0" colspan="2">
+												<table class="table text-nowrap mb-0">
+													<tbody>
+														<tr>
+															<td>الزوجية</td>
+															<td class="border-left">`+data[0]['marital_allow']+`</td>
+														</tr>
+														<tr>
+															<td>الاطفال</td>
+															<td class="border-left">`+data[0]['child_allow']+`</td>
+														</tr>
+														<tr>
+															<td>الشهادة</td>
+															<td class="border-left">`+data[0]['degree_allow']+`</td>
+														</tr>
+														<tr>
+															<td>المنصب</td>
+															<td class="border-left">`+data[0]['position_allow']+`</td>
+														</tr>
+														<tr>
+															<td>الخطورة</td>
+															<td class="border-left">`+data[0]['risk_allow']+`</td>
+														</tr>
+														<tr>
+															<td>مخصصات اضافية</td>
+															<td class="border-left">`+data[0]['extra_allow']+`</td>
+														</tr>
+														<tr>
+															<td>مراقبة</td>
+															<td class="border-left">`+data[0]['monitor_allow']+`</td>
+														</tr>
+														<tr>
+															<td>جامعية</td>
+															<td class="border-left">`+data[0]['university_allow']+`</td>
+														</tr>
+														<td>مخصصات مقطوعة</td>
+														<td class="border-left">`+data[0]['fixed_allow']+`</td>
+														</tr>
+														<tr>
+															<td>موقع جغرافي</td>
+															<td class="border-left">`+data[0]['geopos_allow']+`</td>
+														</tr>
+														<tr>
+															<td>طباعة</td>
+															<td class="border-left">`+data[0]['printing_allow']+`</td>
+														</tr>
+														<tr>
+															<td>مهارة</td>
+															<td class="border-left">`+data[0]['skill_allow']+`</td>
+														</tr>
+														<tr>
+															<td>فنية</td>
+															<td class="border-left">`+data[0]['technical_allow']+`</td>
+														</tr>
+														<tr>
+															<td>رئاسة</td>
+															<td class="border-left">`+data[0]['presidental_allow']+`</td>
+														</tr>
+														<tr>
+															<td>هندسية</td>
+															<td class="border-left">`+data[0]['engineering_allow']+`</td>
+														</tr>
+														<tr>
+															<td>خارجية</td>
+															<td class="border-left">`+data[0]['external_allow']+`</td>
+														</tr>
+														<tr>
+															<td>اخرى</td>
+															<td class="border-left">`+data[0]['other_allow']+`</td>
+														</tr>
+													</tbody>
+												</table>
+											</td>
+											<td class="p-0" colspan="2">
+												<table class="table text-nowrap mb-0 border-left">
+													<tbody>
+														<tr>
+															<td>الضريبة</td>
+															<td class="border-left">`+data[0]['tax']+`</td>
+														</tr>
+													</tbody>
+												</table>
+											</td>
+										</tr>
+										<tr class="border-top">
+<td class="font-weight-semibold">مجموع الاضافات</td>
+															<td class="font-weight-semibold border-left">`+data[0]['total_allow']+`</td>
+															<td class="font-weight-semibold">مجموع الاستقطاعات</td>
+															<td class="font-weight-semibold border-left">`+data[0]['deduction']+`</td>
+														</tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="mt-4 mb-3">
+								<table class="table mb-0">
+									<tbody>
+										<tr>
+											<td class="font-weight-semibold w-20 fs-18 pb-0 pt-0">الراتب النهائي رقما</td>
+											<td class="pb-0 pt-0">
+												<h4 class="font-weight-semibold mb-0 fs-24">`+data[0]['net_salary']+`</h4>
+											</td>
+										</tr>
+										<tr>
+											<td class="font-weight-semibold w-20 pb-0 pt-1 text-muted">الراتب النهائي كتابة</td>
+											<td class="pb-0 pt-1"> 
+												<h5 class="mb-0  text-muted">`+tafqeet(data[0]['net_salary'], 'IQD')+`</h5>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					
+						<div class="modal-footer">
+							<div class="ml-auto">
+								<a href="#" class="btn btn-info" onclick="javascript:window.print();"><i class="si si-printer"></i> طباعة</a>
+								<a href="#" class="btn btn-success"><i class="feather feather-download"></i> خزن</a>
+								<a href="#" class="btn btn-primary"><i class="si si-paper-plane"></i> ارسال</a>
+								<a href="#" class="btn btn-danger" data-dismiss="modal"><i class="feather feather-x"></i> اغلاق</a>
+							</div>
+						</div>
+					</div>
+				</div>
+<script> 
+tafqeetISOList={
+ 
+//EUR:{uSingle :"يورو",uDouble:"يوروان",uPlural:"يوروات",uGender:"male",
+// sSingle:"سنت",sDouble:"سنتان",sPlural:"سنتات",sGender:"male",fraction:2},
+
+//GBP:{uSingle :"جنيه إسترليني",uDouble:"جنيهان إسترلينيان",uPlural:"جنيهات إسترلينية",uGender:"male",
+// sSingle :"بنس",sDouble:"بنسان",sPlural:"بنسات",sGender:"male",fraction:2},
+ 
+IQD:{uSingle :"دينار عراقي",uDouble:"ديناران عراقيان",uPlural:"دنانير عراقية",uGender:"male",
+ sSingle :"فلس",sDouble:"فلسان",sPlural:"فلوس",sGender:"male",fraction:2},
+
+//USD:{uSingle:"دولار أمريكي",uDouble:"دولاران أمريكيان",uPlural:"دولارات أمريكية",uGender:"male",
+// sSingle:"سنت",sDouble:"سنتان",sPlural:"سنتات",sGender:"male",fraction:2},
+
+}; // end of list
+  
+function tafqeet(numIn=0, code, op={}){
+let iso=tafqeetISOList[code];if(!iso)throw new Error("Currency code not in the list!");
+let arr=(numIn+="").split((0.1).toLocaleString().substring(1,2)),
+out=nToW(arr[0],iso.uGender=="female",op,[iso.uSingle,iso.uDouble,iso.uPlural]),
+frc=arr[1]?(arr[1]+"000").substring(0,iso.fraction):0;
+if (frc !=0){out+="، و"+(op.format=="short"?frc+"/1"+"0".repeat(+iso.fraction)+" "+iso.uSingle:
+nToW(frc,iso.sGender=="female",op,[iso.sSingle,iso.sDouble,iso.sPlural]));}
+return out;
+
+function nToW(numIn=0,fm,{comma,legal}={},names){
+if(numIn==0)return"صفر "+iso.uSingle;
+let tS=[,"ألف","مليون","مليار","ترليون","كوادرليون","كوينتليون","سكستليون"],tM=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],tF=["","واحدة","اثنتان","ثلاث","أربع","خمس","ست","سبع","ثمان","تسع","عشر"],
+num=(numIn+=""),tU=[...tM],t11=[...tM],out="",n99,SpWa=" و",miah="مائة",
+last=~~(((numIn="0".repeat(numIn.length*2%3)+numIn).replace(/0+$/g,"").length+2)/3)-1;
+t11[0]="عشر";t11[1]="أحد";t11[2]="اثنا";
+numIn.match(/.{3}/g).forEach((n,i)=>+n&&(out+=do999(numIn.length/3-i-1,n,i==last),i!==last&&(out+=(comma=='on'?"،":"")+SpWa)));
+let sub=" "+names[0],n=+(num+"").slice(-2);if(n>10)sub=" "+tanween(names[0]);else if(n>2)sub=" "+names[2];
+else if(n>0)sub=names[n-1]+" "+(fm?tF[n]:tM[n]);
+return out+sub;
+
+function tanween(n,a=n.split` `,L=a.length-1){
+const strTF=(str,l=str.slice(-1),o=str+"ًا")=>{return"ا"==l?o=str.slice(0,-1)+"ًا":"ة"==l&&(o=str+"ً"),o;};
+for(let i=0;i<=L;i++)if(!i||i==L)a[i]=strTF(a[i]);return a.join` `;}
+
+function do999(sPos,num,last){
+let scale=tS[sPos],n100=~~(num/100),nU=(n99=num%100)%10,n10=~~(n99/10),w100="",w99="",e8=(nU==8&&fm&&!scale)?"ي":"";
+if (fm&&!scale){[tU,t11,t11[0],t11[1],t11[2]]=[[...tF],[...tF],"عشرة","إحدى","اثنتا"];if(n99>20)tU[1]="إحدى";}
+if(n100){if(n100>2)w100=tF[n100]+miah;else if(n100==1)w100=miah;else w100=miah.slice(0,-1)+(!n99||legal=="on"?"تا":"تان");}
+if(n99>19)w99=tU[nU]+(nU?SpWa:"")+(n10==2?"عشر":tF[n10])+"ون";
+else if(n99>10)w99=t11[nU]+e8+" "+t11[0];else if(n99>2)w99=tU[n99]+e8;let nW=w100+(n100 && n99?SpWa:"")+w99;
+if(!scale)return nW;if(!n99)return nW+" "+scale;if(n99>2)return nW+" "+(n99>10?scale+(last?"":"ًا")
+:(sPos<3?[,"آلاف","ملايين"][sPos]:tS[sPos]+"ات"));nW=(n100?w100+((legal=="on"&&n99<3)?" "+scale:"")+SpWa:"")+scale;
+return(n99==1)?nW:nW+(last?"ا":"ان");}}
+}
+
+ </script> 

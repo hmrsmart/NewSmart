@@ -1,0 +1,235 @@
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/css/dataTables.bootstrap4.min-rtl.css" rel="stylesheet">
+		
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/daterangepicker/daterangepicker.css">
+
+	<div class="page-header d-xl-flex d-block">
+							<div class="page-leftheader">
+								<h4 class="page-title">أجازاتي</h4>
+							</div>
+							<div class="page-leftheader mr-md-auto">
+								<div class="align-items-end flex-wrap my-auto right-content breadcrumb-right">
+									<div class="btn-list">
+										<button class="btn btn-light" data-toggle="tooltip" data-placement="top" title="E-mail"> <i class="feather feather-mail"></i> </button>
+										<button class="btn btn-light" data-placement="top" data-toggle="tooltip" title="Contact"> <i class="feather feather-phone-call"></i> </button>
+										<button class="btn btn-primary" data-placement="top" data-toggle="tooltip" title="Info"> <i class="feather feather-info"></i> </button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-xl-8 col-md-12 col-lg-12">
+								<div class="card">
+									<div class="card-header  border-0">
+										<h4 class="card-title">تقرير الاجازات</h4>
+									</div>
+									<div class="card-body">
+										<div class="table-responsive">
+											<table class="table  table-vcenter text-nowrap table-bordered border-bottom" id="emp-attendance1">
+												
+												<tbody>
+											
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-xl-4 col-md-12 col-lg-12">
+								<div class="card">
+									<div class="card-header  border-0">
+										<h4 class="card-title">نظرة عامة على الاجازات</h4>
+									</div>
+									<div class="card-body">
+										<div id="leavesoverview1" class="mx-auto pt-2"></div>
+										<div class="row pt-7 pb-5  mx-auto text-center">
+											<div class="col-md-7 mx-auto d-block">
+												<div class="row">
+													<div class="col-md-12">
+														<div class="d-flex font-weight-semibold">
+															<span class="dot-label bg-primary ml-2 my-auto"></span>اجازة رسمية
+														</div>
+													</div>
+													<div class="col-md-12 mt-3">
+														<div class="d-flex font-weight-semibold">
+															<span class="dot-label badge-danger ml-2 my-auto"></span>اجازات مرضية
+														</div>
+													</div>
+													<div class="col-md-12 mt-3">
+														<div class="d-flex font-weight-semibold">
+															<span class="dot-label bg-secondary ml-2 my-auto"></span>اجازات المتميزين
+														</div>
+													</div>
+													<div class="col-md-12 mt-3">
+														<div class="d-flex font-weight-semibold">
+															<span class="dot-label bg-success ml-2 my-auto"></span>الاجازات المتبقية
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+           
+			
+			<div class="modal fade" id="changepasswordnmodal">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">تغير كلمة المرور</h5>
+							<button class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="form-group">
+								<label class="form-label">كلمة المرور الجديدة</label>
+								<input type="password" class="form-control" placeholder="password" value="">
+							</div>
+							<div class="form-group">
+								<label class="form-label">تأكيد كلمة المرور الجديدة</label>
+								<input type="password" class="form-control" placeholder="password" value="">
+							</div>
+						</div>
+						<div class="modal-footer">
+							<a href="#" class="btn btn-outline-primary" data-dismiss="modal">غلق</a>
+							<a href="#" class="btn btn-primary">تأكيد</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+
+			
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/chart/chart.bundle.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/chart/utils.js"></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/dataTables.responsive.min.js"></script>
+
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/daterangepicker/moment.min.js"></script>
+
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/apexchart/apexcharts.js"></script>
+<script>
+
+// Load js files
+$.cachedScript( "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/jquery.dataTables.min.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/dataTables.bootstrap4.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/dataTables.responsive.min.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/dataTables.responsive.min.js").done(function( script, textStatus ) {
+
+    
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'api/get-data',
+                    data: {"tbl" : "6" , _csrf : csrfp },
+                   // contentType: 'application/json',
+                    success: function(data){
+                    
+                    let types = [];
+                    act = data[0].actions;
+                    //console.log(act[0].id);
+        $("#emp-attendance1").DataTable({
+        //scrollX: true,
+        data: data,
+        columns: [
+          { data: "leavetype",
+            render: function (data, type, row) {
+            mtyp = row['leavetype'];
+            types[1] = 'نصف يوم';
+            types[2] = 'اعتيادية';
+            types[3] = 'مرضية';
+            types[4] = 'امومة';
+            types[5] = 'عطلة صيفية';
+            types[6] = 'دون راتب';
+            types[7] = 'اخرى';
+            typ = types[mtyp];
+              return (
+         	typ
+
+            )
+            }, title:"نوع الاجازة"},
+          { data: "starting_at",
+            render: function (data, type, row) {
+            
+       //          options = {
+       //    weekday: 'long',
+       //    year: 'numeric',
+       //    month: 'short',
+       //    day: 'numeric',
+       //   };
+           date = new Date(row['starting_at']).toLocaleDateString('ar-IQ');
+           // date = new Date(row['starting_at']).toLocaleDateString();
+              return (
+         date
+
+            )
+            }, title:"من"},
+        { data: "ending_on",
+            render: function (data, type, row) {
+       date = new Date(row['ending_on']).toLocaleDateString('ar-IQ');
+              return (
+         date
+
+            )
+            }, title:"الى"},
+        { data: "days", title:"الايام"},
+        { data: "reason", title:"السبب"},
+        { data: "time_added",
+            render: function (data, type, row) {
+       date = new Date(row['time_added']).toLocaleDateString('ar-IQ');
+           // console.log(moment(new Date(row['time_added'])).format('D/MM/YYYY-hh:mm')); 
+              return (
+         date
+
+            )
+            }, title:"التاريخ"},
+        { data: "action",
+            render: function (data, type, row) {
+            action = [];
+            action[0] = '<span class="badge badge-warning">بالانتظار</span>';
+            action[1] = '<span class="badge badge-success">مقبول</span>';
+            action[2] = '<span class="badge badge-danger">مرفوض</span>';
+            typ = action[row['action']];
+              return (
+         typ
+
+            )
+            }, title:"الحالة"}
+          
+        ],
+      });  
+                    
+//myarr = JSON.stringify(data);
+//console.log('1-- %o',myarr) 
+//console.log('2-- '+myarr)                     
+//const occurrences = myarr.reduce(function (acc, curr) {
+//  return acc[curr] ? ++acc[curr] : acc[curr] = 1, acc
+//}, {});
+
+//console.log(occurrences) // => {2: 5, 4: 1, 5: 3, 9: 1}
+var a={series:[14,8,20,18],chart:{height:330,type:"donut"},dataLabels:{enabled:!1},legend:{show:!1},stroke:{show:!0,width:0},
+plotOptions:{
+pie:{
+donut:{
+size:"85%",background:"transparent",labels:{
+show:!0,name:{show:!0,fontSize:"29px",color:"#6c6f9a",offsetY:-10},value:{
+show:!0,fontSize:"26px",color:void 0,offsetY:16},total:{
+show:!0,showAlways:!1,label:"Total Leaves",fontSize:"22px",fontWeight:600,color:"#373d3f"}}}}},responsive:[{
+breakpoint:480,options:{legend:{show:!1}}}],labels:["Casual Leaves","Sick Leaves","Gifted Leaves","Remaining Leaves"],colors:["#3366ff","#f7284a","#fe7f00","#01c353"]};
+new ApexCharts(document.querySelector("#leavesoverview1"),a).render()
+                    //renderPage(data);
+                    },
+                    error: function(data){
+                        console.log(data);
+                    }
+
+                });
+
+
+ 
+});
+
+
+</script>

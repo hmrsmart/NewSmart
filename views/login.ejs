@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>جامعة تكنولوجيا المعلومات والاتصالات الذكية</title>
+		<link rel="stylesheet" href="/css/base.css">
+		<link rel="stylesheet" href="/css/index.css">
+		<link rel="stylesheet" href="/css/login.css">
+	</head>
+	<body>
+		<section class="prompt">
+			<h3>تسجيل الدخول باستخدام حساب Google</h3>
+
+			<% if (hasMessages) { %>
+			<section class="messages" role="alert">
+				<% messages.forEach(function(message) { %>
+				<p><%= message %></p>
+				<% }); %>
+			</section>
+			<% } %>
+
+			<% if (allowedDomains && allowedDomains.length > 0) { %>
+			<p class="help">يُسمح فقط بالحسابات التابعة للنطاق: <%= allowedDomains.join('، ') %></p>
+			<% } %>
+
+			<% if (googleAuthEnabled) { %>
+			<a class="button google" href="/login/federated/google" target="_top">Google تسجيل الدخول باستخدام حساب</a>
+			<% } else { %>
+			<section class="messages" role="status">
+				<p>تسجيل الدخول عبر Google غير مُفعّل حالياً.</p>
+			</section>
+			<p class="help">
+				يرجى إضافة المتغيرات التالية في إعدادات البيئة:<br>
+				<code>GOOGLE_CLIENT_ID</code> و <code>GOOGLE_CLIENT_SECRET</code><br>
+				ومسار إعادة التوجيه: <code>/oauth2/redirect/google</code>
+			</p>
+			<% } %>
+			<hr>
+			<p class="help"><a href="/">العودة إلى الصفحة الرئيسية</a></p>
+		</section>
+		<footer class="info">
+			<p>تم تصميم هذا النظام من قبل <a href="https://hmrcloud.my.to" target="_blank" rel="noopener noreferrer">حسين محمد رضا</a></p>
+			<p>جميع الحقوق محفوظة © 2023</p>
+			<p>Part of SmartUOITC</p>
+		</footer>
+	</body>
+</html>

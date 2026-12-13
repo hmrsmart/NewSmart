@@ -1,0 +1,65 @@
+{
+  "name": "todos-express-google-oauth2",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Todo app using Express, Passport, and SQLite for sign in with Google.",
+  "keywords": [
+    "example",
+    "express",
+    "passport",
+    "sqlite"
+  ],
+  "author": {
+    "name": "Jared Hanson",
+    "email": "jaredhanson@gmail.com",
+    "url": "https://www.jaredhanson.me/"
+  },
+  "homepage": "https://github.com/passport/todos-express-google-oauth2",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/passport/todos-express-google-oauth2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/passport/todos-express-google-oauth2/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/jaredhanson"
+  },
+  "license": "Unlicense",
+  "scripts": {
+    "dev": "node ./bin/www",
+    "build": "node --check app.js bin/www db.js routes/auth.js routes/index.js",
+    "start": "node ./bin/www"
+  },
+  "dependencies": {
+    "@adminjs/express": "^5.1.0",
+    "@adminjs/sql": "^1.0.0",
+    "@graphile-contrib/pg-simplify-inflector": "^6.1.0",
+    "@graphile/pg-pubsub": "^4.13.0",
+    "adminjs": "^6.8.6",
+    "connect-ensure-login": "^0.1.1",
+    "connect-pg-simple": "^8.0.0",
+    "cookie-parser": "~1.4.4",
+    "csurf": "^1.11.0",
+    "debug": "~2.6.9",
+    "dotenv": "^8.6.0",
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "express-session": "^1.17.2",
+    "fcm-node": "^1.6.1",
+    "firebase-admin": "^11.5.0",
+    "formidable": "^2.1.1",
+    "http-errors": "~1.6.3",
+    "mkdirp": "^1.0.4",
+    "morgan": "~1.9.1",
+    "multer": "^1.4.5-lts.1",
+    "nocodb": "^0.106.0",
+    "nodemon": "^2.0.20",
+    "passport": "^0.5.2",
+    "passport-google-oauth20": "^2.0.0",
+    "pg": "^8.9.0",
+    "pluralize": "^8.0.0",
+    "postgraphile": "^4.13.0"
+  }
+}

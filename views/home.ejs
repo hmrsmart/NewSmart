@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>جامعة تكنولوجيا المعلومات والاتصالات الذكية</title>
+		<link rel="manifest" href="/manifest.json">
+		<link rel="stylesheet" href="/css/base.css">
+		<link rel="stylesheet" href="/css/index.css">
+		<link rel="stylesheet" href="/css/home.css">
+	</head>
+	<body>
+		<section class="todohome">
+			<header>
+				<h1>SmartUOITC</h1>
+			</header>
+			<section>
+				<h2>اهلا وسهلا بك في نظام الجامعة الذكي</h2>
+				<% if (hasMessages) { %>
+				<div class="messages" role="alert">
+					<% messages.forEach(function(message) { %>
+					<p><%= message %></p>
+					<% }); %>
+				</div>
+				<% } %>
+				<% if (googleAuthEnabled) { %>
+				<a class="button" href="/login/federated/google" target="_top">تسجيل الدخول عبر Google</a>
+				<% } else { %>
+				<a class="button" href="/login">صفحة تسجيل الدخول</a>
+				<% } %>
+			</section>
+		</section>
+		<footer class="info">
+			<p>تم تصميم هذا النظام من قبل <a href="https://hmrcloud.my.to" target="_blank" rel="noopener noreferrer">حسين محمد رضا</a></p>
+			<p>جميع الحقوق محفوظة © 2023</p>
+			<p>Part of <a href="https://hmrasp.my.to" target="_blank" rel="noopener noreferrer">SmartUOITC</a></p>
+		</footer>
+		<script>
+			if ('serviceWorker' in navigator) {
+				window.addEventListener('load', function () {
+					navigator.serviceWorker.register('/serviceWorker.js').catch(function () {});
+				});
+			}
+		</script>
+	</body>
+</html>

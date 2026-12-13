@@ -1,0 +1,12 @@
+<input id="fileupload" type="file" name="fileupload" />
+<button id="upload-button" onclick="uploadFile()" > Upload </button>
+<script>
+async function uploadFile() {
+  let formData = new FormData(); 
+  formData.append("fileupload", fileupload.files[0]);
+    await fetch('api/upload', {
+    method: "POST", 
+    body: formData
+  }); 
+}
+</script>

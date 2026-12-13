@@ -1,0 +1,104 @@
+<div class="page-header d-xl-flex d-block">
+							<div class="page-leftheader">
+								<h4 class="page-title">الاقسام</h4>
+							</div>
+							
+						</div>
+
+						<div class="row">
+							<div class="col-xl-12 col-md-12 col-lg-12">
+								<div class="card">
+									<div class="card-header  border-0">
+										<h4 class="card-title">اقسام الجامعة</h4>
+									</div>
+									<div class="card-body">
+										 <div id="Grid" dir="rtl"></div><div class="table-responsive">
+											<table
+            class="table table-vcenter text-nowrap table-bordered border-bottom"
+            id="hr-table"
+          ></table>
+                                    </div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+<script>
+var data = new ej.data.DataManager({
+    url: 'api/graphql',
+    adaptor: new ej.data.GraphQLAdaptor({
+        response: {
+            result: 'departments.nodes',
+            count: 'departments.totalCount'
+        },
+        query: `query {
+  departments {
+
+      nodes {
+       id
+        department
+        departmentId
+        manager
+        comanager
+      }
+
+    totalCount
+  }
+}`,
+    getMutation: function (action) {
+            if (action === 'insert') {
+            vals1 = grid.editModule.editModule.args.data;
+                return `mutation {
+  createDepartment(
+    input: { department: {manager:"${vals1.manager}",comanager:"${vals1.comanager}", departmentId:"${vals1.departmentId}", department:"${vals1.department}"}})
+  {
+    clientMutationId
+  }
+}`;
+            }
+            if (action === 'update') {
+            vals1 = grid.editModule.editModule.args.data;
+//            
+//            var key = "id";
+//            vals1[key] = null;
+//            delete vals1[key];
+//            vals = JSON.stringify(vals1);
+//            var a=vals
+//            a=a.replace(/"(\w+)"\s*:/g, '$1:');
+//            console.log($.parseJSON(vals))
+                return `mutation {
+  updateDepartment(
+    input: {patch: {manager:"${vals1.manager}",comanager:"${vals1.comanager}", departmentId:"${vals1.departmentId}", department:"${vals1.department}"}, id:${vals1.id}}
+  )
+  {
+    clientMutationId
+  }
+}`;
+            } else {
+            console.log(value)
+//                return `mutation Remove($key: ID!, $keyColumn: String, $value: OrderInput){
+//                    deleteOrder(key: $key, keyColumn: $keyColumn, value: $value) {
+//                                OrderID, CustomerID, EmployeeID, ShipCity, ShipCountry
+//                            }
+//                            }`;
+            }
+        }
+    })
+})
+
+//console.log(data)
+var grid = new ej.grids.Grid({
+    dataSource: data,
+editSettings: { allowEditing: true, allowAdding: true, allowDeleting: false, mode: 'Normal', newRowPosition:'Top' },
+toolbar: ['Add', 'Edit', 'Update', 'Cancel', 'Search'],
+    columns: [ 
+                { field: 'id', width: 40,  headerText: 'ت', isPrimaryKey: true, textAlign: 'center', type: 'number' },
+                { field: 'departmentId', headerText: 'رمز القسم', textAlign: 'Right', type: 'number' },
+                { field: 'department', headerText: 'اسم القسم', textAlign: 'Right', type: 'string' },
+                { field: 'manager', headerText: 'المدير', textAlign: 'Right', type: 'string' },
+                { field: 'comanager', headerText: 'معاون المدير', textAlign: 'Right', type: 'string' }
+    ]
+});
+
+grid.appendTo('#Grid');
+</script>

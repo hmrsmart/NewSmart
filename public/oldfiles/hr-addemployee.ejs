@@ -1,0 +1,576 @@
+<!-- INTERNAL Ratings css -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/css/ratings.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/css/rating-themes.css">
+
+<div class="page-header d-xl-flex d-block">
+							<div class="page-leftheader">
+								<h4 class="page-title">اضافة موظف</h4>
+							</div>
+						</div>
+						
+
+						
+						<div class="row">
+							
+							<div class="col-xl-9 col-md-12 col-lg-12">
+							<form id="data-form" name="data-form">
+								<div class="tab-menu-heading hremp-tabs p-0 ">
+									<div class="tabs-menu1">
+										<!-- Tabs -->
+										<ul class="nav panel-tabs">
+											<li class="mr-4"><a href="#tab5" class="active" data-toggle="tab">المعلومات الشخصية</a></li>
+											<li><a href="#tab6" data-toggle="tab">المعلومات الوظيفية</a></li>
+											<li><a href="#tab7" data-toggle="tab">معلومات البنك</a></li>
+											<li><a href="#tab8" data-toggle="tab">رفع الوثائق</a></li>
+										</ul>
+									</div>
+								</div>
+								<div class="panel-body tabs-menu-body hremp-tabs1 p-0">
+									<div class="tab-content">
+										<div class="tab-pane active" id="tab5" name="tab5">
+											<div class="card-body">
+												<div class="form-group ">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الاسم</label>
+														</div>
+														<div class="col-md-9">
+															<div class="row">
+																<div class="col-md-6">
+																	<input id="emp_name0" name="emp_name0" type="text" class="form-control mb-md-0 mb-5" placeholder="الاسم الاول" value="">
+																	<span class="text-muted"></span>
+																</div>
+																<div class="col-md-6">
+																	<input id="emp_name1" name="emp_name1" type="text" class="form-control" placeholder="الاسم الثاني" value="">
+																</div>
+                                <div class="col-md-6">
+																	<input id="emp_name2" name="emp_name2" type="text" class="form-control mb-md-0 mb-5" placeholder="الاسم الثالث" value="">
+																	<span class="text-muted"></span>
+																</div>
+                                <div class="col-md-6">
+																	<input id="emp_name3" name="emp_name3" type="text" class="form-control mb-md-0 mb-5" placeholder="الاسم الرابع" value="">
+																	<span class="text-muted"></span>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="form-group ">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">اللقب</label>
+														</div>
+														<div class="col-md-9">
+															<input id="emp_name4" name="emp_name4" type="text" class="form-control" placeholder="اللقب" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">رقم الموبايل</label>
+														</div>
+														<div class="col-md-9">
+															<input id="mobile" name="mobile" type="text" class="form-control" placeholder="رقم الموبايل" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">رقم الطواريء</label>
+														</div>
+														<div class="col-md-9">
+															<input type="text" class="form-control" placeholder="رقم الطواريء" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الديانة</label>
+														</div>
+														<div class="col-md-9">
+															<input id="religion" name="religion" type="text" class="form-control" placeholder="الديانة" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group ">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">تاريخ الميلاد</label>
+														</div>
+														<div class="col-md-9">
+															<input id="birth_dat" name="birth_dat" type="text" class="form-control fc-datepicker" placeholder="تاريخ الميلاد" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group ">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label">الجنس</label>
+														</div>
+														<div class="col-md-9">
+                                                        
+                                                            <select id="sex" name="sex" class="form-control custom-select">
+																<option value="0">انثى</option>
+																<option value="1">ذكر</option>
+															</select>
+                                                        
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الحالة الزوجية</label>
+														</div>
+														<div class="col-md-9">
+															<select id="mar_status" name="mar_status" name="projects" class="form-control custom-select">
+																<option value="0">اعزب</option>
+																<option value="1">متزوج</option>
+																<option value="2">مطلق</option>
+                                <option value="3">ارمل</option>
+															</select>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">فصيلة الدم</label>
+														</div>
+														<div class="col-md-9">
+															<select name="projects" class="form-control custom-select">
+																<option value="0">A+</option>
+																<option value="1" selected="">B+</option>
+																<option value="2">O+</option>
+																<option value="3">AB+</option>
+																<option value="4">A-</option>
+																<option value="5">B-</option>
+																<option value="6">O-</option>
+																<option value="7">AB-</option>
+															</select>
+														</div>
+													</div>
+												</div>
+												<div class="form-group ">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الايميل</label>
+														</div>
+														<div class="col-md-9">
+															<input id="Email" name="Email" type="text" class="form-control" placeholder="Email" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+
+<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">العنوان</label>
+														</div>
+														<div class="col-md-9">
+															<div class="row">
+																<div class="col-md-6">
+																	<input id="address" name="address" type="text" class="form-control mb-md-0 mb-5" placeholder="العنوان" value="">
+																	<span class="text-muted"></span>
+																</div>
+																<div class="col-md-6">
+																	<input id="av_no" name="av_no" type="text" class="form-control" placeholder="محلة" value="">
+																</div>
+                                <div class="col-md-6">
+																	<input id="st_no" name="st_no" type="text" class="form-control mb-md-0 mb-5" placeholder="زقاق" value="">
+																	<span class="text-muted"></span>
+																</div>
+                                <div class="col-md-6">
+																	<input id="hous_no" name="hous_no" type="text" class="form-control mb-md-0 mb-5" placeholder="دار" value="">
+																	<span class="text-muted"></span>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<div class="form-label mb-0 mt-2">رفع الصورة</div>
+														</div>
+														<div class="col-md-9">
+															<div class="input-group file-browser">
+																<input type="text" class="form-control border-left-0 browse-file" placeholder="اختر" readonly="">
+																<label class="input-group-append mb-0">
+																	<span class="btn ripple btn-primary">
+																		بحث <input type="file" class="file-browserinput" style="display: none;" multiple="">
+																	</span>
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												
+											</div>
+										</div>
+										<div class="tab-pane" id="tab6" name="tab6">
+											<div class="card-body">
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">رقم الموظف</label>
+														</div>
+														<div class="col-md-9">
+															<input id="emp_id" name="emp_id" type="text" class="form-control" placeholder="رقم الموظف" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">القسم</label>
+														</div>
+														<div class="col-md-9">
+															<input id="emp_dep" name="emp_dep" type="text" class="form-control" placeholder="القسم" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">العنوان الوظيفي</label>
+														</div>
+														<div class="col-md-9">
+															<input id="job_indep" name="job_indep" type="text" class="form-control" placeholder="العنوان الوظيفي" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">تاريخ التعيين</label>
+														</div>
+														<div class="col-md-9">
+															<input id="emp_dat" name="emp_dat" type="text" class="form-control fc-datepicker" placeholder="تاريخ التعيين" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">تاريخ اعادة التعيين</label>
+														</div>
+														<div class="col-md-9">
+															<input id="re_emp_dat" name="re_emp_dat" type="text" class="form-control fc-datepicker" placeholder="تاريخ اعادة التعيين">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">تاريخ التقاعد</label>
+														</div>
+														<div class="col-md-9">
+															<input id="ret_dat" name="ret_dat" type="text" class="form-control fc-datepicker" placeholder="تاريخ التقاعد">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">رصيد الاجازات
+																<span class="form-help" data-toggle="tooltip" data-placement="top" title="رصيد الاجازات المتبقي للموظف">؟</span>
+															</label>
+														</div>
+														<div class="col-md-9">
+															<input id="vac_credit" name="vac_credit" type="text" class="form-control" placeholder="0">
+														</div>
+													</div>
+												</div>
+												<h4 class="mb-5 mt-7 font-weight-bold">الراتب الكلي</h4>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">نوع التعيين</label>
+														</div>
+														<div class="col-md-9">
+															<select id="emp_type" name="emp_type" class="form-control custom-select">
+																<option value="0">دائم</option>
+																<option value="1">عقد</option>
+															</select>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الراتب</label>
+														</div>
+														<div class="col-md-9">
+															<input id="salary" name="salary" type="text" class="form-control" placeholder="$Salary" value="$28000">
+														</div>
+													</div>
+												</div>
+												<div class="form-group mt-7">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label">الحالة:</label>
+														</div>
+														<div class="col-md-9">
+															<label class="custom-switch">
+																<input type="checkbox" name="custom-switch-checkbox" class="custom-switch-input" checked="">
+																<span class="custom-switch-indicator"></span>
+																<span class="custom-switch-description">فعال/غير فعال</span>
+															</label>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tab-pane" id="tab7" name="tab7">
+											<div class="card-body">
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الاسم على البطاقة</label>
+														</div>
+														<div class="col-md-9">
+															<input type="text" class="form-control" placeholder="Name" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">رقم الحساب</label>
+														</div>
+														<div class="col-md-9">
+															<input type="text" class="form-control" placeholder="رقم الحساب" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">اسم المصرف</label>
+														</div>
+														<div class="col-md-9">
+															<input type="text" class="form-control" placeholder="اسم المصرف" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">الموقع</label>
+														</div>
+														<div class="col-md-9">
+															<input type="text" class="form-control" placeholder="الموقع" value="">
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<label class="form-label mb-0 mt-2">كود المصرف (IFSC)
+																<span class="form-help" data-toggle="tooltip" data-placement="top" title="رقم تعريف المصرف في العراق">؟</span>
+															</label>
+														</div>
+														<div class="col-md-9">
+															<input type="text" class="form-control" placeholder="Code" value="">
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tab-pane" id="tab8" name="tab8">
+											<div class="card-body">
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<div class="form-label mb-0 mt-2">المستمسكات</div>
+														</div>
+														<div class="col-md-9">
+															<div class="input-group file-browser">
+																<input type="text" class="form-control border-left-0 browse-file" placeholder="اختر" readonly="">
+																<label class="input-group-append mb-0">
+																	<span class="btn ripple btn-light">
+																		بحث <input type="file" class="file-browserinput" style="display: none;" multiple="">
+																	</span>
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<div class="form-label mb-0 mt-2">امر التعيين</div>
+														</div>
+														<div class="col-md-9">
+															<div class="input-group file-browser">
+																<input type="text" class="form-control border-left-0 browse-file" placeholder="اختر" readonly="">
+																<label class="input-group-append mb-0">
+																	<span class="btn ripple btn-light">
+																		بحث <input type="file" class="file-browserinput" style="display: none;" multiple="">
+																	</span>
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<div class="form-label mb-0 mt-2">الشهادة</div>
+														</div>
+														<div class="col-md-9">
+															<div class="input-group file-browser">
+																<input type="text" class="form-control border-left-0 browse-file" placeholder="اختر" readonly="">
+																<label class="input-group-append mb-0">
+																	<span class="btn ripple btn-light">
+																		بحث <input type="file" class="file-browserinput" style="display: none;" multiple="">
+																	</span>
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<div class="form-label mb-0 mt-2">السيرة الذاتية</div>
+														</div>
+														<div class="col-md-9">
+															<div class="input-group file-browser">
+																<input type="text" class="form-control border-left-0 browse-file" placeholder="اختر" readonly="">
+																<label class="input-group-append mb-0">
+																	<span class="btn ripple btn-light">
+																		بحث <input type="file" class="file-browserinput" style="display: none;" multiple="">
+																	</span>
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-md-3">
+															<div class="form-label mb-0 mt-2">الاوامر الادارية الاخرى</div>
+														</div>
+														<div class="col-md-9">
+															<div class="input-group file-browser">
+																<input type="text" class="form-control border-left-0 browse-file" placeholder="اختر" readonly="">
+																<label class="input-group-append mb-0">
+																	<span class="btn ripple btn-light">
+																		بحث <input type="file" class="file-browserinput" style="display: none;" multiple="">
+																	</span>
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="card-footer text-left">
+										<input class="btn btn-primary" type="button" name="g" value="تحديث" id="g" name="g" onclick="addemp()">
+											
+											<a href="#" class="btn btn-danger">الغاء</a>
+										</div>
+									</div>
+								</div>
+						    </form>
+							
+							</div>
+						</div>
+						<!-- End Row-->
+
+            </div>
+
+		</div>
+
+		<!-- Circle-progress js-->
+
+		<!-- INTERNAl Rating js-->
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/js/jquery.barrating.js"></script>
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/js/custom-ratings.js"></script>
+
+		<!-- INTERNAL  Datepicker js -->
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/date-picker/jquery-ui.js"></script>
+
+		<!-- INTERNAL Index js-->
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/hr/hr-empview.js"></script>
+		
+		<script src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/js/custom.js"></script>
+<div class="modal fade" id="viewsalarymodal"></div>
+<script>
+ // $.cachedScript( "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/js/jquery.barrating.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/js/custom-ratings.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/date-picker/jquery-ui.js").done(function( script, textStatus ) {
+
+
+var adata = {};
+function addemp(){
+//$( "#data-form" ).submit(function( event ) {
+  alldata = $( this ).serializeArray();
+//console.log( data[0]["emp_nam"] );
+for (element of alldata) {
+        
+        if (data[0][element['name']] !== undefined && element['value'] != data[0][element['name']]) {
+        adata[element['name']] = element['value'];
+            console.log( data[0][element['name']] );
+        }
+        
+    }
+var dat = JSON.stringify(adata); 
+   $.ajax({
+                                              //async: true,
+                                              url: 'api/in-data',
+                                              type: 'POST',        
+                                              data: { "tbl" : 2, "dat" : dat, _csrf : csrfp},
+                                              
+                                              success: function(arr) {
+                                              //var data = $.parseJSON(arr); 
+                                              //console.log( arr );
+                                              mymodal = `<div class="card" id="modal3">
+									<div class="card-header border-bottom-0">
+										<div class="card-title">
+											ملاحظة
+										</div>
+									</div>
+									<div class="card-body">
+										<div class="p-4 bg-light border border-bottom-0">
+											<div class="modal d-block pos-static">
+												<div class="modal-dialog" role="document">
+													<div class="modal-content">
+														<div class="modal-body text-center p-4">
+															<button aria-label="Close" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
+															<i class="fe fe-check-circle fs-100 text-success lh-1 mb-4 d-inline-block"></i>
+															<h4 class="text-success mb-4">`+arr+`</h4>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>`;
+                                              $('#viewsalarymodal').html(mymodal);
+                                              $('#viewsalarymodal').modal('show');
+                                              
+                                              console.log(arr);
+
+ },
+                                      		
+                                              error: function(e){  
+                                                   console.log(e); 
+                                              }
+})
+
+//  console.log( dat );
+//  event.preventDefault();
+}
+
+function updata()
+{
+
+}
+
+ //    });
+//$('#mar_status option[value=2]').attr('selected','selected');  
+</script>

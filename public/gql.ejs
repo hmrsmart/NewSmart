@@ -1,0 +1,168 @@
+
+<link rel="stylesheet" media="screen, print" href="assets/datatables.bundle.css">
+
+<script src="assets/datatables.bundle.js"></script>
+
+<p><br></p>
+
+  <div class="container">
+  <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-hover table-striped w-100" id="example">
+
+  </table>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+query = `query {
+  empInfos {
+    nodes {
+      id
+      address
+      birthDat
+      empNam
+      empId
+      empNo
+      username
+    }
+    totalCount
+  }
+}`;
+
+ var columnDefs = [{
+    data: "id",
+    title: "ت",
+   // placeholderMsg: "Server Generated ID",
+   //"visible": false,
+   //"searchable": false,
+    type: "readonly"
+ //title: "IP Address",
+ //id: "ipAddress",
+ //data: "ipAddress",
+ //type: "text",
+ //pattern: "((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(\.|$)){4}",
+ //placeholderMsg: "e.g 82.84.86.88",
+ //errorMsg: "*Invalid address - Enter valid ip.",
+ //hoverMsg: "(Optional) - Ex: 82.84.86.88",
+ //unique: true,
+ //uniqueMsg: "Already exists. IP must be unique!",
+ //required: true
+  }, {
+    data: "empNam",
+    title: "اسم الموظف"
+  }, {
+    data: "empNo",
+    title: "رقم الموظف"
+  }, {
+    data: "empId",
+    title: "رقم هوية الموظف"
+  }, {
+    data: "birthDat",
+    title: "تاريخ الميلاد",
+    type: "date"
+  }, {
+    data: "address",
+    title: "العنوان"
+  }, {
+    data: "username",
+    title: "اسم المستخدم"
+  }];
+
+  var myTable;
+										  
+  myTable = $('#example').DataTable({
+  //serverSide: true,
+  ajax: {
+            url: 'api/graphql',
+            type: 'POST',    
+            dataType: "json",
+            data: { query : query },
+            "dataSrc": "data.empInfos.nodes"
+        },
+    deferRender: true,
+    "sPaginationType": "full_numbers",
+    //data: data.data.empInfos.nodes,
+    columns: columnDefs,
+    dom: 'Bfrtip',        // Needs button container
+    select: 'single',
+    responsive: true,
+    altEditor: true,     // Enable altEditor
+    buttons: [
+                    {
+                        extend: 'selected',
+                        text: '<i class="fa fa-times mr-1"></i> حذف',
+                        name: 'delete',
+                        className: 'btn-primary btn-sm mr-1'
+                    },
+                    {
+                        extend: 'selected',
+                        text: '<i class="fa fa-edit mr-1"></i> تعديل',
+                        name: 'edit',
+                        className: 'btn-primary btn-sm mr-1'
+                    },
+                    {
+                        text: '<i class="fa fa-plus mr-1"></i> اضافة',
+                        name: 'add',
+                        className: 'btn-success btn-sm mr-1'
+                    },
+                    {
+                        text: '<i class="fa fa-refresh mr-1"></i> تحديث',
+                        name: 'refresh',
+                        className: 'btn-primary btn-sm'
+                    }],
+
+                    /* default callback for insertion: mock webservice, always success */
+                    onAddRow: function(dt, rowdata, success, error)
+                    {
+                        console.log("Missing AJAX configuration for INSERT");
+                        success(rowdata);
+
+                        // demo only below:
+                        events.prepend('<p class="text-success fw-500">' + JSON.stringify(rowdata, null, 4) + '</p>');
+                    },
+                    onEditRow: function(dt, rowdata, success, error)
+                    {
+                    //rwd = JSON.stringify(rowdata);
+
+ mupdate = `mutation {
+  updateEmpInfo(
+    input: {patch: {birthDat: "${rowdata.birthDat}", address: "${rowdata.address}", empNam: "${rowdata.empNam}", empId: "${rowdata.empId}", empNo: ${rowdata.empNo}, username: "${rowdata.username}"}, id: ${rowdata.id}}){
+    empInfo {
+      id
+    }
+  }
+}`;
+
+                    $.ajax({
+            url: 'api/graphql',
+            type: 'POST',    
+            //dataType: "json",
+            data: { query : mupdate },
+                success: function(data) {
+                success(rowdata);
+                //console.log(this.id);
+                //events.prepend('<p class="text-info fw-500">' + JSON.stringify(rowdata, null, 4) + '</p>');
+                },
+                error: function(e) {
+                console.log(e);
+                }
+        })
+                        //console.log(rowdata);
+                       // success(rowdata);
+
+                        // demo only below:
+                        
+                    },
+                    onDeleteRow: function(dt, rowdata, success, error)
+                    {
+                        console.log("Missing AJAX configuration for DELETE");
+                        success(rowdata);
+
+                        // demo only below:
+                        events.prepend('<p class="text-danger fw-500">' + JSON.stringify(rowdata, null, 4) + '</p>');
+                    },
+  });
+
+});
+</script>

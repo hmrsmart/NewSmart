@@ -1,0 +1,136 @@
+
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/css/dataTables.bootstrap4.min-rtl.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet">
+
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/modal-datepicker/datepicker.css" rel="stylesheet">
+
+	<div class="page-header d-xl-flex d-block">
+							<div class="page-leftheader">
+								<h4 class="page-title">Employee Salary</h4>
+							</div>
+							<div class="page-leftheader mr-md-auto">
+								<div class="d-flex align-items-end flex-wrap my-auto left-content breadcrumb-left">
+									<div class="btn-list mt-3 mt-lg-0">
+										<a href="javascript:renderPage('hr-addpayroll')" class="btn btn-primary ml-3">Add New Payroll</a>
+										<button class="btn btn-secondary mr-3" data-toggle="modal" data-target="#excelmodal">
+											<i class="las la-file-excel"></i>  Download Monthly Excel Report
+										</button>
+										<button class="btn btn-light" data-toggle="tooltip" data-placement="top" title="E-mail"> <i class="feather feather-mail"></i> </button>
+										<button class="btn btn-light" data-placement="top" data-toggle="tooltip" title="Contact"> <i class="feather feather-phone-call"></i> </button>
+										<button class="btn btn-primary" data-placement="top" data-toggle="tooltip" title="Info"> <i class="feather feather-info"></i> </button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-12">
+								<div class="card">
+									<div class="card-body">
+										<div class="row">
+											<div class="col-md-12 col-lg-3">
+												<div class="form-group">
+													<label class="form-label">Employee Name:</label>
+													<select name="attendance" class="form-control custom-select select2" data-placeholder="Select Employee">
+														<option label="Select Employee"></option>
+														<option value="1">Faith Harris</option>
+														<option value="2">Austin Bell</option>
+														<option value="3">Maria Bower</option>
+														<option value="4">Peter Hill</option>
+														<option value="5">Victoria Lyman</option>
+														<option value="6">Adam Quinn</option>
+														<option value="7">Melanie Coleman</option>
+														<option value="8">Max Wilson</option>
+														<option value="9">Amelia Russell</option>
+														<option value="10">Justin Metcalfe</option>
+														<option value="11">Ryan Young</option>
+														<option value="12">Jennifer Hardacre</option>
+														<option value="13">Justin Parr</option>
+														<option value="14">Julia Hodges</option>
+														<option value="15">Michael Sutherland</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body">
+										<div class="table-responsive">
+											<table class="table  table-vcenter text-nowrap table-bordered border-bottom" id="hr-payroll">
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+<script>
+// Load js files
+$.cachedScript( "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/jquery.dataTables.min.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/js/dataTables.bootstrap4.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/dataTables.responsive.min.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/dataTables.responsive.min.js").done(function( script, textStatus ) {
+
+    // This client will now send requests as this user
+  _supabase.from("emp_info").select('*')
+    .then(({ data }) => {
+	
+      $("#hr-payroll").DataTable({
+        inline: true,
+        data: data,
+        columns: [
+          { data: "id", title: "ت" },
+          {
+            data: "photo",
+            render: function (data, type, row) {
+              return (
+                `<div class="d-flex">
+			<span class="avatar avatar-md brround ml-3" style="background-image: url(https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/users/person.png)"></span>
+			<div class="mr-3 mt-0 mt-sm-1 d-block">
+ <h6 class="mb-1 fs-14">` +
+                row["emp_nam"] +
+                `</h6>
+ <p class="text-muted mb-0 fs-12">` +
+                row["email"] +
+                `</p>
+ </div 
+ </div>`
+              );
+            },
+            title: "الاسم",
+          },
+          { data: "emp_id", title: "رقم الموظف" },
+          { data: "fs_dat", title: "تاريخ التعيين" },
+          { data: "job_indep", title: "العنوان الوظيفي" },
+          { data: "salary", title: "الراتب" },
+          { data: "stop_salary", title: "الحالة" },
+          {
+            data: "id",
+            render: function (data, type, row) {
+              return `<td class="text-left">
+															<a href="javascript:payslip(`+row['id']+`)" class="action-btns">
+																<i class="feather feather-eye text-primary" data-toggle="tooltip" data-placement="top" title="View"></i>
+															</a>
+															<a href="javascript:renderPage('hr-editpayroll')" class="action-btns" data-toggle="tooltip" data-placement="top" title="Edit">
+																<i class="feather feather-edit text-info"></i>
+															</a>
+															<a href="javascript:renderPage('#')" class="action-btns" data-toggle="tooltip" data-placement="top" title="Download">
+																<i class="feather feather-download  text-secondary"></i>
+															</a>
+															<a href="javascript:renderPage('#')" class="action-btns" data-toggle="tooltip" data-placement="top" title="Print" onclick="javascript:window.print();">
+																<i class="feather feather-printer text-success"></i>
+															</a>
+															<a href="javascript:renderPage('#')" class="action-btns" data-toggle="tooltip" data-placement="top" title="Share">
+																<i class="feather feather-share-2 text-warning"></i>
+															</a>
+															<a href="javascript:renderPage('#')" class="action-btns" data-toggle="tooltip" data-placement="top" title="Delete">
+																<i class="feather feather-x text-danger"></i>
+															</a>
+														</td>`;
+            },
+            title: "Actions",
+          },
+        ],
+      });  
+})
+});
+
+  function payslip(){
+    $('#viewsalarymodal').modal('show');
+  }
+</script>

@@ -1,0 +1,304 @@
+
+    <link
+      href="https://unpkg.com/pqgridf@3.5.0/pqgrid.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/pqgridf@3.5.0/pqgrid.ui.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/pqgridf@3.5.0/themes/steelblue/pqgrid.css"
+      rel="stylesheet"
+    />
+
+<div id="grid_json" style="margin:auto;"></div>
+    <script src="https://unpkg.com/jquery@3.4.0/dist/jquery.js"></script>
+
+    <link
+      href="https://unpkg.com/jquery-ui-pack@1.12.2/jquery-ui.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/jquery-ui-pack@1.12.2/jquery-ui.structure.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/jquery-ui-pack@1.12.2/jquery-ui.theme.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/jquery-ui-pack@1.12.2/jquery-ui.js"></script>
+
+
+<script>
+$.cachedScript( "https://unpkg.com/pqgridf@3.5.0/pqgrid.min.js", "https://unpkg.com/pqgridf@3.5.0/pqgrid.min.js", "https://unpkg.com/pqgridf@3.5.0/localize/pq-localize-en.js", "https://unpkg.com/file-saver@2.0.1/dist/FileSaver.min.js").done(function( script, textStatus ) {
+  
+$(function () {
+        //define common ajax object for addition, update and delete.
+        var ajaxObj = {
+            dataType: "JSON",
+            beforeSend: function () {
+                this.showLoading();
+            },
+            complete: function () {
+                this.hideLoading();
+            },
+            error: function () {
+                this.rollback();
+            }
+        };
+
+        //to check whether any row is currently being edited.
+        function isEditing(grid) {
+            var rows = grid.getRowsByClass({ cls: 'pq-row-edit' });
+            if (rows.length > 0) {
+                var rowIndx = rows[0].rowIndx;
+                grid.goToPage({ rowIndx: rowIndx });
+                //focus on editor if any 
+                grid.editFirstCellInRow({ rowIndx: rowIndx });
+                return true;
+            }
+            return false;
+        }
+        //called by add button in toolbar.
+        function addRow(grid) {
+            var rows = grid.getRowsByClass({ cls: 'pq-row-edit' });
+            if (rows.length > 0) {//already a row currently being edited.
+                var rowIndx = rows[0].rowIndx;
+
+                //focus on editor if any 
+                grid.editFirstCellInRow({ rowIndx: rowIndx });
+            }
+            else {
+                //append empty row in the first row.                            
+                var rowData = { UnitPrice: 0, UnitsInStock: 10, UnitsOnOrder: 0, ProductName: "" }; //empty row template
+                var rowIndx = grid.addRow({ rowIndxPage: 0, rowData: rowData, checkEditable: false });
+
+                //start editing the new row.
+                editRow(rowIndx, grid, true);
+            }
+        }
+        //called by delete button.
+        function deleteRow(rowIndx, grid) {
+            grid.addClass({ rowIndx: rowIndx, cls: 'pq-row-delete' });
+
+            var ans = window.confirm("Are you sure to delete row No " + (rowIndx + 1) + "?");
+            if (ans) {
+                var ProductID = grid.getRecId({ rowIndx: rowIndx });
+
+                $.ajax($.extend({}, ajaxObj, {
+                    context: grid,
+                    url: "/pro/products/delete", //for ASP.NET, java
+                    //url: "/pro/products.php?pq_delete=1",//for PHP
+                    data: { ProductID: ProductID },
+                    success: function () {
+                        this.refreshDataAndView(); //reload fresh page data from server.
+                    },
+                    error: function () {
+                        this.removeClass({ rowIndx: rowIndx, cls: 'pq-row-delete' });
+                    }
+                }));
+            }
+            else {
+                grid.removeClass({ rowIndx: rowIndx, cls: 'pq-row-delete' });
+            }
+        }
+        //called by edit button.
+        function editRow(rowIndx, grid, edit) {
+
+            grid.addClass({ rowIndx: rowIndx, cls: 'pq-row-edit' });
+
+            if (edit) grid.editFirstCellInRow({ rowIndx: rowIndx });
+
+            //change edit button to update button and delete to cancel.
+            var $tr = grid.getRow({ rowIndx: rowIndx }),
+                $btn = $tr.find("button.edit_btn");
+            $btn.button("option", { label: "Update", "icons": { primary: "ui-icon-check"} })
+                .unbind("click")
+                .click(function (evt) {
+                    //evt.preventDefault();
+                    return update(rowIndx, grid);
+                });
+            $btn.next().button("option", { label: "Cancel", "icons": { primary: "ui-icon-cancel"} })
+                .unbind("click")
+                .click(function (evt) {
+                    grid.quitEditMode();
+                    grid.removeClass({ rowIndx: rowIndx, cls: 'pq-row-edit' })
+                    grid.rollback();
+                });
+        }
+        //called by update button.
+        function update(rowIndx, grid) {
+
+            if (grid.saveEditCell() == false) {
+                return false;
+            }
+
+            if (!grid.isValid({ rowIndx: rowIndx, focusInvalid: true }).valid) {
+                return false;
+            }
+
+            if (grid.isDirty()) {
+                var url,
+                    rowData = grid.getRowData({ rowIndx: rowIndx }),
+                    recIndx = grid.option("dataModel.recIndx"),
+                    type;
+
+                grid.removeClass({ rowIndx: rowIndx, cls: 'pq-row-edit' });
+
+                if (rowData[recIndx] == null) {
+                    //add record.
+                    type = 'add';
+                    url = "/pro/products/add"; //ASP.NET, java
+                    //url = "/pro/products.php?pq_add=1"; //for PHP
+                }
+                else {
+                    //update record.
+                    type = 'update';
+                    url = "/pro/products/update"; //ASP.NET, java
+                    //url = "/pro/products.php?pq_update=1"; //for PHP
+                }
+                $.ajax($.extend({}, ajaxObj, {
+                    context: grid,
+                    url: url,
+                    data: rowData,
+                    success: function (response) {
+                        if (type == 'add') {
+                            rowData[recIndx] = response.recId;
+                        }
+                        //debugger;
+                        grid.commit({ type: type, rows: [rowData] });
+                        grid.refreshRow({ rowIndx: rowIndx });
+                    }
+                }));
+            }
+            else {
+                grid.quitEditMode();
+                grid.removeClass({ rowIndx: rowIndx, cls: 'pq-row-edit' });
+                grid.refreshRow({ rowIndx: rowIndx });
+            }
+        }
+        //define the grid.
+        var obj = {
+            height: 'flex',
+            wrap: false,
+            hwrap: false,
+            resizable: true,
+            columnBorders: false,
+            numberCell: { show: false },
+            trackModel: { on: true }, //to turn on the track changes.            
+            toolbar: {
+                items: [
+                    {
+                        type: 'button',
+                        icon: 'ui-icon-plus',
+                        label: 'Add Product',
+                        listener: function () {
+                            addRow(this);
+                        }
+                    }
+                ]
+            },
+            scrollModel: { autoFit: true },
+            editor: { type: 'textbox', select: true, style: 'outline:none;' },
+            validation: { icon: 'ui-icon-info' },
+            title: "<b>Inline Editing</b>",
+            colModel: [
+                    { title: "Product ID", dataType: "integer", dataIndx: "ProductID", editable: false, width: 80 },
+                    { title: "Product Name", width: 165, dataType: "string", dataIndx: "ProductName",
+                        validations: [
+                            { type: 'minLen', value: 1, msg: "Required" },
+                            { type: 'maxLen', value: 40, msg: "length should be <= 40" }
+                        ]
+                    },
+                    { title: "Quantity Per Unit", width: 140, dataType: "string", align: "right", dataIndx: "QuantityPerUnit",
+                        validations: [
+                            { type: 'minLen', value: 1, msg: "Required." },
+                            { type: 'maxLen', value: 20, msg: "length should be <= 20" }
+                        ]
+                    },
+                    { title: "Unit Price", width: 100, dataType: "float", dataIndx: "UnitPrice", format: '$##.00',
+                        validations: [{ type: 'gt', value: 0.5, msg: "should be > 0.5"}]
+                    },
+                    { title: "Units In Stock", width: 100, dataType: "integer", dataIndx: "UnitsInStock",
+                        validations: [{ type: 'gte', value: 1, msg: "should be >= 1"}]
+                    },
+                    { title: "Units On Order", dataType: "integer", hidden: true, dataIndx: "UnitsOnOrder",
+                        validations: [{ type: 'gte', value: 0, msg: "should be >= 0"}]
+                    },
+                    { title: "Discontinued", width: 100, dataType: "bool", align: "center", dataIndx: "Discontinued",
+                        editor: false,
+                        type: 'checkbox',
+                        validations: [{ type: 'nonEmpty', msg: 'True or False'}]
+                    },
+                    { title: "", editable: false, minWidth: 165, sortable: false,
+                        render: function (ui) {
+                            return "<button type='button' class='edit_btn'>Edit</button>\
+                                <button type='button' class='delete_btn'>Delete</button>";
+                        },
+                        postRender: function (ui) {
+                            var rowIndx = ui.rowIndx,
+                                grid = this,
+                                $cell = grid.getCell(ui);
+
+                            //delete button
+                            $cell.find(".delete_btn").button({ icons: { primary: 'ui-icon-close'} })
+                            .bind("click", function (evt) {
+                                deleteRow(rowIndx, grid);
+                            });
+
+                            //edit button
+                            $cell.find(".edit_btn").button({ icons: { primary: 'ui-icon-pencil'} })
+                            .bind("click", function (evt) {
+                                if (isEditing(grid)) {
+                                    return false;
+                                }
+                                editRow(rowIndx, grid, true);
+                            });
+
+                            //if it has edit class, then edit the row.
+                            if (grid.hasClass({ rowData: ui.rowData, cls: 'pq-row-edit' })) {
+                                editRow(rowIndx, grid);
+                            }
+                        }
+                    }
+            ],
+            postRenderInterval: -1, //synchronous post rendering.
+            dataModel: {
+                dataType: "JSON",
+                location: "remote",
+                recIndx: "ProductID",
+                url: "/pro/products/getP",
+                //url: "/pro/products.php",//for PHP
+                getData: function (response) {
+                    return { data: response.data, curPage: response.curPage, totalRecords: response.totalRecords };
+                }
+            },
+            pageModel: { type: "remote" },
+
+            //make rows editable based upon the class.
+            editable: function (ui) {
+                return this.hasClass({ rowIndx: ui.rowIndx, cls: 'pq-row-edit' });
+            },
+            create: function (evt, ui) {
+                this.widget().pqTooltip();
+            }
+        };
+        var grid = $("#grid_editing").pqGrid(obj);
+
+        //check the changes in grid before navigating to another page or refresh data.
+        grid.pager().on("beforeChange beforeRefresh", function (evt, ui) {
+            if (grid.isDirty()) {
+                var ans = window.confirm("There are unsaved changes. Are you sure?");
+                if (!ans) {
+                    return false;
+                }
+            }
+        });
+    });
+
+
+  });
+</script>    
+       
+          

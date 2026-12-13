@@ -1,0 +1,212 @@
+  <script 
+src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.943/pdf.min.js">
+  </script>    
+<style>
+        .e-row[aria-selected="true"] .e-customizedExpandcell {
+            background-color: #e0e0e0;
+        }
+        .e-grid.e-gridhover tr[role='row']:hover {
+            background-color: #eee;
+        }
+        .e-expand::before {
+        content: 'e5b8';
+    }
+    </style>
+
+  <style>
+  #project-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 1em;
+  }
+  #project-icon {
+    float: left;
+    height: 32px;
+    width: 32px;
+  }
+  #project-description {
+    margin: 0;
+    padding: 0;
+  }
+  </style>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            padding: 0;
+            margin: 0;
+        }
+        img {
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            height: auto;
+        }
+        #fileslbl {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 25vh;
+            background-color: red;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            transition: .5s;
+			animation-duration: 1s;
+			animation-fill-mode: forwards;
+			animation-iteration-count: infinite;
+        }
+        #filesfld {
+            display: none;
+        }
+        #progress {
+            width: 0;
+            background-color: blue;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 25px;
+            padding: 0 5px;
+        }
+		@keyframes dropbox {
+			0% {
+				background-image: repeating-linear-gradient(30deg, green 1%, green 3%, darkgreen 5%, darkgreen 5%);
+			}
+			50% {
+				background-image: repeating-linear-gradient(30deg, darkgreen 1%, darkgreen 3%, green 5%, green 5%);
+			}
+			100% {
+				background-image: repeating-linear-gradient(30deg, green 1%, green 3%, darkgreen 5%, darkgreen 5%);
+			}
+		}
+    </style>
+<iframe class="nc-embed"
+  src="https://hmrasp.my.to/dashboard/#/nc/view/9c5d4037-641f-40f4-afa6-324b24c388d9?embed"
+  frameborder="0"
+  width="100%"
+  height="700"
+  style="background: transparent; border: 1px solid #ddd"></iframe>
+     <div id="my_pdf_viewer">
+        <div id="canvas_container">
+            <canvas id="pdf_renderer"></canvas>
+        </div>
+        <div id="navigation_controls">
+            <button id="go_previous">Previous</button>
+            <input id="current_page" value="1" type="number"/>
+            <button id="go_next">Next</button>
+        </div>
+        <div id="zoom_controls">  
+            <button id="zoom_in">+</button>
+            <button id="zoom_out">-</button>
+        </div>
+    </div>
+    <script>
+        var myState = {
+            pdf: null,
+            currentPage: 1,
+            zoom: 1
+        }
+     
+        pdfjsLib.getDocument().then((pdf) => {
+     
+            myState.pdf = pdf;
+            render();
+        });
+        function render() {
+            myState.pdf.getPage(myState.currentPage).then((page) => {
+         
+                var canvas = document.getElementById("pdf_renderer");
+                var ctx = canvas.getContext('2d');
+     
+                var viewport = page.getViewport(myState.zoom);
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+         
+                page.render({
+                    canvasContext: ctx,
+                    viewport: viewport
+                });
+            });
+        }
+    </script>
+<div>
+		
+        <input type="text" id='tpush' name='tpush' placeholder="Data" />
+       <input type="text" id='ipush' name='ipush' placeholder="client id" />
+       <input type="button" onclick='testpush()' value="Send" />
+<input type="button" onclick='testdb()' value="TestDB" />
+  </div> 
+
+<script>
+
+function testchange1(txt){
+$('#ltype').html(txt)
+}
+//fetch('/graphql', {
+//  method: 'POST',
+//  headers: {
+//    'Content-Type': 'application/json',
+//    'Accept': 'application/json',
+//  },
+//  body: JSON.stringify({query: `{
+//  allBooks {
+//    nodes{
+//        id
+//        authdate
+//        author
+//        classification
+//        indate
+//        name
+//        nodeId
+//        subject
+//      
+//    }
+//  }
+//}`})
+//})
+//  .then(r => r.json())
+//  .then(
+//data =>{
+//console.log(data.data.allBooks)
+//});
+
+//this.default = function () {
+    //var hostUrl = '/graphql';
+function testpush(){
+
+dats = $('#tpush').val();
+id = $('#ipush').val();
+$.ajax({
+                                              //async: true,
+                                              url: 'api/test-push',
+                                              type: 'POST',        
+                                              data: { data : dats, id : id, _csrf : csrfp },
+                                              
+                                              success: function(arr) {
+                                              var data = (arr); 
+//    _supabase.from("mailpdf").select('*').eq("id",id).then(({ data }) => {
+                     },
+error: function(err){
+console.log(err);
+}
+ });
+}
+
+function testdb(){
+$.ajax({
+                       url: '/api/get-data',
+                       type: 'POST',
+                       dataType : "JSON",        
+                       data: { 'tbl' : '999', _csrf : csrfp },
+                       
+                       success: function(arr) {
+                       data = eval('['+arr[1].actions[1]+']')
+console.log(data[0].action);
+                       },
+                       error: function(err) {
+                       console.log('Error ----   '+err);
+                       }
+});
+}
+        </script>

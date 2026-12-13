@@ -1,0 +1,133 @@
+						<div class="row">
+							<div class="col-md-12 col-lg-12 col-xl-12">
+								<div class="card">
+									<div class="card-header border-bottom-0">
+										<h4 class="card-title">الكتاب</h4>
+									</div>
+									<div class="card-body">
+										<div class="email-media">
+											<div class="mt-0 d-sm-flex">
+												<img id="from-picture" class="ml-2 rounded-circle avatar avatar-lg" src="" alt="avatar">
+												<div class="media-body pt-0">
+													<div class="float-left d-none d-md-flex fs-15">
+														<small id="maildate" class="mr-3 mt-1 text-muted"></small>
+														<a class="mr-3" data-toggle="tooltip" title="" data-original-title="Rated"><i class="ri-star-s-line"></i></a>
+														<a class="mr-3" data-toggle="tooltip" title="" data-original-title="Reply"><i class="fa fa-reply"></i></a>
+														<div class="mr-3">
+															<a href="javascript:renderPage('#')" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="ri-more-fill"></i></a>
+															<div class="dropdown-menu dropdown-menu-left">
+																<a class="dropdown-item" href="javascript:renderPage('#')"><i class="fe fe-share ml-2"></i> اجابة</a>
+																<a class="dropdown-item" href="javascript:renderPage('#')"><i class="fe fe-alert-circle ml-2"></i>اهمال</a>
+																<a class="dropdown-item" href="javascript:renderPage('#')"><i class="fe fe-trash ml-2"></i>حذف</a>
+																<a class="dropdown-item" href="javascript:renderPage('#')"><i class="fe fe-printer ml-2"></i>طباعة</a>
+															</div>
+														</div>
+													</div>
+													<div id="fromname" class="media-title text-dark font-weight-semibold mt-1"><span id="fromemail" class="text-muted font-weight-semibold"></span></div>
+													<small id="copyto" class="mb-0"></small>
+												</div>
+											</div>
+										</div>
+										<div id="mailbody" class="eamil-body mt-5">
+                                        <div id="mailfile" style="width:100%;height:1000px;"></div>
+											<div id="attachment" class="email-attch">
+												<p class="font-weight-semibold">المرفقات</a></p>
+											</div>
+											<div id="attachmentsdiv" class="row attachments-doc"></div>
+										</div>
+									</div>
+									<div class="card-footer">
+										<a class="btn btn-primary mt-1 mb-1" href="javascript:renderPage('#')"><i class="fa fa-reply"></i> اجابة</a>
+										<a class="btn btn-secondary mt-1 mb-1" href="javascript:renderPage('#')"><i class="fa fa-share"></i> اعادة توجيه</a>
+									</div>
+								</div>
+							</div>
+						</div>
+<script>
+ // $.cachedScript( "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/js/jquery.barrating.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/rating/js/custom-ratings.js", "https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/date-picker/jquery-ui.js").done(function( script, textStatus ) {
+var url = new URL(window.location.href);
+var id = url.searchParams.get("id");
+//console.log(url);
+
+$.ajax({
+                                              //async: true,
+                                              url: 'api/get-data',
+                                              type: 'POST',        
+                                              data: { "tbl" : 5, id : id, _csrf : csrfp },
+                                              
+                                              success: function(arr) {
+                                              var data = (arr); 
+//    _supabase.from("mailpdf").select('*').eq("id",id).then(({ data }) => {
+  
+ // console.clear();
+ // console.log(data);
+if(data[0]['photo'] !=null)$("#from-picture").attr("src",data[0]['photo']);
+//var c = (data[0]['sex'] ? 'Female' : 'Male');
+      $("#maildate").text(data[0]['date']);
+      $("#fromname").text(data[0]['from_name']);
+     // $("#mailfile").src(data[0]['file_name']);
+
+     
+  newValue = "/"+data[0]['file_name']; 
+  oldValue = 'https://docs.google.com/viewer?embedded=true&url=https://expressuoitc.my.to'+newValue;                                      
+   var $docViewer = $(`<iframe src="${newValue}" height="100%" width="100%"></iframe>`);
+//If using modern browser, use and embed object
+if (window.chrome || typeof (window.mozInnerScreenX) != "undefined")
+  $docViewer = $(`<object width="100%" height="100%" data="${newValue}" type="application/pdf">
+                    <embed src="${newValue}" type="application/pdf">
+                        <p>هذا المتصفح لا يدعم عرض ملفات ال pdf: <a href="${newValue}">تحميل الملف</a>.</p>
+                    </embed>
+                </object>`);
+
+$docViewer.appendTo($("#mailfile"));
+//
+//   if(data[0]['file_name']){                                           
+//    var brow = navigator.userAgent;  
+//   //$docViewer = `<embed src="/`+data[0]['file_name']+`" type="application/pdf">`
+//    if (/mobi/i.test(brow)) {
+//        //alert('Mobile Browser');
+//   $docViewer = $(`<embed src="https://docs.google.com/viewer?embedded=true&url=https://expressuoitc.my.to/`+data[0]['file_name']+`" type="application/pdf">`);
+//    
+//      //  if(data[0]['file_name']){document.getElementById("mailfile").setAttribute("src", "https://docs.google.com/viewer?embedded=true&url=https://expressuoitc.my.to/"+data[0]['file_name']);}
+//    } else {
+//    $docViewer = $(`<embed src="/`+data[0]['file_name']+`" type="application/pdf">`);
+//      // if(data[0]['file_name']){document.getElementById("mailfile").setAttribute("src", "/"+data[0]['file_name']);}
+//    }
+//   
+//   $docViewer.appendTo($("#mailfile"));
+//   }                                           
+//                                                   
+//     var brow = navigator.userAgent;
+//                                              
+//    if (/mobi/i.test(brow)) {
+//        //alert('Mobile Browser');
+//        if(data[0]['file_name']){document.getElementById("mailfile").setAttribute("src", "https://docs.google.com/viewer?embedded=true&url=https://expressuoitc.my.to/"+data[0]['file_name']);}
+//    } else {
+//       if(data[0]['file_name']){document.getElementById("mailfile").setAttribute("src", "/"+data[0]['file_name']);}
+//    }
+                                              
+     
+     //console.log(data[0]['file_name'])
+     // ggh = document.getElementById("#mailfile");
+    //  ggh.setAttribute('src',data[0]['file_name']);
+     attachments =  data[0]['attachments'].split('|');
+     attachments.forEach(myattaches); 
+     function myattaches(item, index){
+     element = `<div class="col-xl-4">
+													<div class="list-group-item  align-items-center">
+														<div class="d-xl-flex">
+															<img src="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/images/files/attachments/2.png" alt="img" class="avatar bg-transparent avatar-xl ml-2">
+															<a href="javascript:renderPage('#')" class="font-weight-semibold fs-14 mt-5">`+item+`</a>
+															
+														</div>
+													</div>
+												</div>`;
+     $("#attachmentsdiv").append(element);
+     }                                         
+      
+                                              },
+error: function(err){
+console.log(err);
+}
+ });
+</script>

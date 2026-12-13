@@ -1,0 +1,491 @@
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/css/dataTables.bootstrap4.min-rtl.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet">
+
+		<link href="https://cdn.jsdelivr.net/gh/hmrsmart/dayone@main/public/assets/plugins/modal-datepicker/datepicker.css" rel="stylesheet">
+
+<link href="https://unpkg.com/tabulator-tables@5.2.7/dist/css/tabulator_materialize.min.css" rel="stylesheet">
+
+<style>
+@media print {
+  body * {
+    visibility: visible;
+  }
+  .section-to-print, .section-to-print * {
+    visibility: visible;
+  }
+  .section-to-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+</style>
+
+	<div class="page-header d-xl-flex d-block">
+							<div class="page-leftheader">
+								<h4 class="page-title">رواتب الموظفين</h4>
+							</div>
+							<div class="page-leftheader mr-md-auto">
+								<div class="d-flex align-items-end flex-wrap my-auto left-content breadcrumb-left">
+									<div class="btn-list mt-3 mt-lg-0">
+										<button onclick='javascript:table.download("csv", "data.csv")' class="btn btn-primary ml-3">خزن التقرير الشهري CSV</button>
+										<button onclick='javascript:table.download("xlsx", "data.xlsx", {sheetName:"My Data"})' class="btn btn-primary mr-3" data-toggle="modal" data-target="#excelmodal">
+											<i class="las la-file-excel"></i>  خزن التقرير الشهري Excel
+										</button>
+										<button onclick='javascript:table.print(false, true)' class="btn btn-secondary mr-3" onclick="myreport()">
+											<i class="las la-file-excel"></i>  طباعة التقرير الشهري
+										</button>
+										<button class="btn btn-light" data-toggle="tooltip" data-placement="top" title="E-mail"> <i class="feather feather-mail"></i> </button>
+										<button class="btn btn-light" data-placement="top" data-toggle="tooltip" title="Contact"> <i class="feather feather-phone-call"></i> </button>
+										<button class="btn btn-primary" data-placement="top" data-toggle="tooltip" title="Info"> <i class="feather feather-info"></i> </button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-12">
+								<div class="card">
+									<div class="card-body">
+										<div class="table-responsive">
+                                        <div>
+  <select id="filter-field">
+    <option></option>
+    <option value="emp_no">رقم الموظف</option>
+    <option value="full_name">الاسم الثلاثي</option>
+    <option value="designation">العنوان الوظيفي</option>
+    <option value="bsalary">الراتب الاسمي</option>
+  </select>
+                            
+  <select id="filter-type">    
+    <option value="like">يحتوي على</option>
+    <option value="=">=</option>
+    <option value="<"><</option>
+    <option value="<="><=</option>
+    <option value=">">></option>
+    <option value=">=">>=</option>
+    <option value="!=">!=</option>
+  </select>
+
+  <input id="filter-value" type="text" placeholder="كلمة البحث">
+
+  <button id="filter-clear">الغاء الفلتر</button>
+</div>
+                      <div class="table table-vcenter text-nowrap table-bordered border-bottom" id="example-table"></div>
+											<table class="table  table-vcenter text-nowrap table-bordered border-bottom" id="hr-payroll">
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+<!--Add expense Modal -->
+			<div class="modal fade" id="viewsalarymodal">
+
+			</div>
+
+		<script type="text/javascript" src="https://oss.sheetjs.com/sheetjs/xlsx.full.min.js"></script>
+		
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.20/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+table = '';
+// Load js files
+$.cachedScript( "https://unpkg.com/tabulator-tables@5.2.7/dist/js/tabulator.min.js").done(function( script, textStatus ) {
+
+
+                                       $.ajax({
+                                              //async: true,
+                                              url: 'api/get-data',
+                                              type: 'POST',
+                                              dataType : "JSON",        
+                                              data: { tbl : 1 , "start" : 0 , "limit" : 10, _csrf : csrfp},
+                                              
+                                              success: function(arr) {
+                                              //var data = $.parseJSON(arr); 
+                                              var data = arr;
+                                              //console.log(arr);
+
+//define custom mutator
+var customMutator = function(value, data, type, params, component){
+    return data.fname + " " + data.mname+ " " + data.tname;
+}
+
+//Define variables for input elements
+var fieldEl = document.getElementById("filter-field");
+var typeEl = document.getElementById("filter-type");
+var valueEl = document.getElementById("filter-value");
+
+//Custom filter example
+function customFilter(data){
+    return data.car && data.rating < 3;
+}
+
+//Trigger setFilter function with correct parameters
+function updateFilter(){
+  var filterVal = fieldEl.options[fieldEl.selectedIndex].value;
+  var typeVal = typeEl.options[typeEl.selectedIndex].value;
+
+  var filter = filterVal == "function" ? customFilter : filterVal;
+
+  if(filterVal == "function" ){
+    typeEl.disabled = true;
+    valueEl.disabled = true;
+  }else{
+    typeEl.disabled = false;
+    valueEl.disabled = false;
+  }
+
+  if(filterVal){
+    table.setFilter(filter,typeVal, valueEl.value);
+  }
+}
+
+//Update filters on value change
+document.getElementById("filter-field").addEventListener("change", updateFilter);
+document.getElementById("filter-type").addEventListener("change", updateFilter);
+document.getElementById("filter-value").addEventListener("keyup", updateFilter);
+
+//Clear filters on "Clear Filters" button click
+document.getElementById("filter-clear").addEventListener("click", function(){
+  fieldEl.value = "";
+  typeEl.value = "=";
+  valueEl.value = "";
+
+  table.clearFilter();
+});      
+//console.log(data)
+//create Tabulator on DOM element with id "example-table"
+    table = new Tabulator("#example-table", {
+    data:data,
+  	layout:"fitColumns", //fit columns to width of table (optional)
+   // rowClickPopup:mypayslip, //add click popup to row
+    //inline: true,
+    pagination:"local",
+    paginationSize:10,
+    paginationSizeSelector:[5, 10, 25, 50, true],
+    movableColumns:true,
+   printRowRange:"active",
+   // printAsHtml:true,
+    //autoColumns:true,
+    paginationCounter:"rows",
+    columns:[ //Define Table Columns
+	 	{title:"ت", field:"id", width:50},
+	 	{title:"رقم الموظف", field:"emp_no"},
+	 	{title:"الاسم الثلاثي", field:"full_name", mutator:customMutator},
+	 //	{title:"الاسم الثاني", field:"mname"},
+	 //	{title:"الاسم الثالث", field:"tname"},
+	 	{title:"العنوان الوظيفي", field:"designation"},
+	 	{title:"الراتب الاسمي", field:"bsalary"},
+	 	{title:"مجموع الاستقطاعات", field:"deduction"},
+	 	{title:"مجموع الاضافات", field:"total_allow"},
+	// 	{title:"نوع التعيين", field:"job_type", width:100},
+ 	],
+});
+
+//trigger an alert message when the row is clicked
+table.on("rowClick", mypayslip);
+ },
+                                      		
+                                              error: function(e){  
+                                                   console.log("You should login!"); 
+                                              }
+})
+                                       
+});
+
+ tafqeetISOList={
+ 
+//EUR:{uSingle :"يورو",uDouble:"يوروان",uPlural:"يوروات",uGender:"male",
+// sSingle:"سنت",sDouble:"سنتان",sPlural:"سنتات",sGender:"male",fraction:2},
+
+//GBP:{uSingle :"جنيه إسترليني",uDouble:"جنيهان إسترلينيان",uPlural:"جنيهات إسترلينية",uGender:"male",
+// sSingle :"بنس",sDouble:"بنسان",sPlural:"بنسات",sGender:"male",fraction:2},
+ 
+IQD:{uSingle :"دينار عراقي",uDouble:"ديناران عراقيان",uPlural:"دنانير عراقية",uGender:"male",
+ sSingle :"فلس",sDouble:"فلسان",sPlural:"فلوس",sGender:"male",fraction:2},
+
+//USD:{uSingle:"دولار أمريكي",uDouble:"دولاران أمريكيان",uPlural:"دولارات أمريكية",uGender:"male",
+// sSingle:"سنت",sDouble:"سنتان",sPlural:"سنتات",sGender:"male",fraction:2},
+
+}; // end of list
+  
+function tafqeet(numIn=0, code, op={}){
+let iso=tafqeetISOList[code];if(!iso)throw new Error("Currency code not in the list!");
+let arr=(numIn+="").split((0.1).toLocaleString().substring(1,2)),
+out=nToW(arr[0],iso.uGender=="female",op,[iso.uSingle,iso.uDouble,iso.uPlural]),
+frc=arr[1]?(arr[1]+"000").substring(0,iso.fraction):0;
+if (frc !=0){out+="، و"+(op.format=="short"?frc+"/1"+"0".repeat(+iso.fraction)+" "+iso.uSingle:
+nToW(frc,iso.sGender=="female",op,[iso.sSingle,iso.sDouble,iso.sPlural]));}
+return out;
+
+function nToW(numIn=0,fm,{comma,legal}={},names){
+if(numIn==0)return"صفر "+iso.uSingle;
+let tS=[,"ألف","مليون","مليار","ترليون","كوادرليون","كوينتليون","سكستليون"],tM=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],tF=["","واحدة","اثنتان","ثلاث","أربع","خمس","ست","سبع","ثمان","تسع","عشر"],
+num=(numIn+=""),tU=[...tM],t11=[...tM],out="",n99,SpWa=" و",miah="مائة",
+last=~~(((numIn="0".repeat(numIn.length*2%3)+numIn).replace(/0+$/g,"").length+2)/3)-1;
+t11[0]="عشر";t11[1]="أحد";t11[2]="اثنا";
+numIn.match(/.{3}/g).forEach((n,i)=>+n&&(out+=do999(numIn.length/3-i-1,n,i==last),i!==last&&(out+=(comma=='on'?"،":"")+SpWa)));
+let sub=" "+names[0],n=+(num+"").slice(-2);if(n>10)sub=" "+tanween(names[0]);else if(n>2)sub=" "+names[2];
+else if(n>0)sub=names[n-1]+" "+(fm?tF[n]:tM[n]);
+return out+sub;
+
+function tanween(n,a=n.split` `,L=a.length-1){
+const strTF=(str,l=str.slice(-1),o=str+"ًا")=>{return"ا"==l?o=str.slice(0,-1)+"ًا":"ة"==l&&(o=str+"ً"),o;};
+for(let i=0;i<=L;i++)if(!i||i==L)a[i]=strTF(a[i]);return a.join` `;}
+
+function do999(sPos,num,last){
+let scale=tS[sPos],n100=~~(num/100),nU=(n99=num%100)%10,n10=~~(n99/10),w100="",w99="",e8=(nU==8&&fm&&!scale)?"ي":"";
+if (fm&&!scale){[tU,t11,t11[0],t11[1],t11[2]]=[[...tF],[...tF],"عشرة","إحدى","اثنتا"];if(n99>20)tU[1]="إحدى";}
+if(n100){if(n100>2)w100=tF[n100]+miah;else if(n100==1)w100=miah;else w100=miah.slice(0,-1)+(!n99||legal=="on"?"تا":"تان");}
+if(n99>19)w99=tU[nU]+(nU?SpWa:"")+(n10==2?"عشر":tF[n10])+"ون";
+else if(n99>10)w99=t11[nU]+e8+" "+t11[0];else if(n99>2)w99=tU[n99]+e8;let nW=w100+(n100 && n99?SpWa:"")+w99;
+if(!scale)return nW;if(!n99)return nW+" "+scale;if(n99>2)return nW+" "+(n99>10?scale+(last?"":"ًا")
+:(sPos<3?[,"آلاف","ملايين"][sPos]:tS[sPos]+"ات"));nW=(n100?w100+((legal=="on"&&n99<3)?" "+scale:"")+SpWa:"")+scale;
+return(n99==1)?nW:nW+(last?"ا":"ان");}}
+}
+  
+    function mypayslip(e, row, onRendered){
+
+      data = row.getData()
+      id = data.emp_no
+                                       $.ajax({
+                                              //async: true,
+                                              url: 'api/get-data',
+                                              type: 'POST',
+                                              //dataType : "JSON",        
+                                              data: { tbl : 2 , id : id , "limit" : 10, _csrf : csrfp},
+                                              
+                                              success: function(arr) {
+                                              //var data = $.parseJSON(arr); 
+                                              var data = arr;
+
+      var months = ["كانون الثاني", "شباط", "اذار", "نيسان", "ايار", "حزيران",
+              "تموز", "اب", "ايلول", "تشرين الاول", "تشرين الثاني", "كانون الاول"];
+
+//var days =["اﻷحد","اﻷثنين","الثلاثاء","اﻷربعاء","الخميس","الجمعة","السبت"];
+
+var date = new Date();
+
+//console.log("The current month is " + months[date.getMonth()]);
+//console.log("The current day is " + days[date.getDay()]);
+      
+today = date.toLocaleDateString()
+     // console.log(data);
+    mymodal = `				<div class="modal-dialog modal-lg" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">شريط الراتب بتاريخ : `+today+`</h5>
+							<button class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+							<div class="text-center">
+								<img src="assets/uoitc.png" class="header-brand-img" alt="جامعة تكنولوجيا المعلومات والاتصالات">
+<h2>جامعة تكنولوجيا المعلومات والاتصالات</h2>
+						</div>
+						<div class="section-to-print modal-body pt-1">
+							<div class="table-responsive mt-3 mb-3">
+								<table class="table mb-0 modal-paytable">
+									<tbody>
+										<tr>
+											<td>
+												<strong>رقم الموظف: </strong>
+												<span>`+data[0]['emp_no']+`</span>
+											</td>
+											<td class="text-right">
+												<strong>اسم الموظف: </strong>
+												<span>`+data[0]['fname']+` `+data[0]['mname']+` `+data[0]['tname']+`</span>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<strong>العنوان الوظيفي: </strong>
+												<span>`+data[0]['designation']+`</span>
+											</td>
+											<td class="text-right">
+												<strong>راتب شهر: </strong>
+												<span>`+months[date.getMonth()]+`-`+date.getFullYear()+`</span>
+											</td>
+										</tr>
+<tr>
+															<td><strong>الراتب الاسمي: </strong><span>`+data[0]['bsalary']+`</span></td>
+															<td class="text-right">
+												<strong>IBAN: </strong>
+												<span>`+data[0]['IBAN']+`</span>
+											</td>
+														</tr>
+														
+									</tbody>
+								</table>
+							</div>
+							<div class="table-responsive mt-4">
+								<table class="table text-nowrap mb-0 border">
+								   <thead>
+														<tr>
+															<th class="fs-18" rowspan="1" colspan="2">الاضافات</th>
+															<th class="fs-18" rowspan="1" colspan="2">الاستقطاعات</th>
+														</tr>
+														
+														<tr>
+															<th colspan="1">الفقرة</th>
+															<th class="border-left" colspan="1">المبلغ</th>
+															<th colspan="1">الفقرة</th>
+															<th class="border-left" colspan="1">المبلغ</th>
+														</tr>
+													</thead>
+									<tbody>
+										<tr>
+											<td class="p-0" colspan="2">
+												<table class="table text-nowrap mb-0">
+													<tbody>
+														<tr>
+															<td>الزوجية</td>
+															<td class="border-left">`+data[0]['marital_allow']+`</td>
+														</tr>
+														<tr>
+															<td>الاطفال</td>
+															<td class="border-left">`+data[0]['child_allow']+`</td>
+														</tr>
+														<tr>
+															<td>الشهادة</td>
+															<td class="border-left">`+data[0]['degree_allow']+`</td>
+														</tr>
+														<tr>
+															<td>المنصب</td>
+															<td class="border-left">`+data[0]['position_allow']+`</td>
+														</tr>
+														<tr>
+															<td>الخطورة</td>
+															<td class="border-left">`+data[0]['risk_allow']+`</td>
+														</tr>
+														<tr>
+															<td>مخصصات اضافية</td>
+															<td class="border-left">`+data[0]['extra_allow']+`</td>
+														</tr>
+														<tr>
+															<td>مراقبة</td>
+															<td class="border-left">`+data[0]['monitor_allow']+`</td>
+														</tr>
+														<tr>
+															<td>جامعية</td>
+															<td class="border-left">`+data[0]['university_allow']+`</td>
+														</tr>
+														<td>مخصصات مقطوعة</td>
+														<td class="border-left">`+data[0]['fixed_allow']+`</td>
+														</tr>
+														<tr>
+															<td>موقع جغرافي</td>
+															<td class="border-left">`+data[0]['geopos_allow']+`</td>
+														</tr>
+														<tr>
+															<td>طباعة</td>
+															<td class="border-left">`+data[0]['printing_allow']+`</td>
+														</tr>
+														<tr>
+															<td>مهارة</td>
+															<td class="border-left">`+data[0]['skill_allow']+`</td>
+														</tr>
+														<tr>
+															<td>فنية</td>
+															<td class="border-left">`+data[0]['technical_allow']+`</td>
+														</tr>
+														<tr>
+															<td>رئاسة</td>
+															<td class="border-left">`+data[0]['presidental_allow']+`</td>
+														</tr>
+														<tr>
+															<td>هندسية</td>
+															<td class="border-left">`+data[0]['engineering_allow']+`</td>
+														</tr>
+														<tr>
+															<td>خارجية</td>
+															<td class="border-left">`+data[0]['external_allow']+`</td>
+														</tr>
+														<tr>
+															<td>اخرى</td>
+															<td class="border-left">`+data[0]['other_allow']+`</td>
+														</tr>
+													</tbody>
+												</table>
+											</td>
+											<td class="p-0" colspan="2">
+												<table class="table text-nowrap mb-0 border-left">
+													<tbody>
+														<tr>
+															<td>الضريبة</td>
+															<td class="border-left">`+data[0]['tax']+`</td>
+														</tr>
+													</tbody>
+												</table>
+											</td>
+										</tr>
+										<tr class="border-top">
+<td class="font-weight-semibold">مجموع الاضافات</td>
+															<td class="font-weight-semibold border-left">`+data[0]['total_allow']+`</td>
+															<td class="font-weight-semibold">مجموع الاستقطاعات</td>
+															<td class="font-weight-semibold border-left">`+data[0]['deduction']+`</td>
+														</tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="mt-4 mb-3">
+								<table class="table mb-0">
+									<tbody>
+										<tr>
+											<td class="font-weight-semibold w-20 fs-18 pb-0 pt-0">الراتب النهائي رقما</td>
+											<td class="pb-0 pt-0">
+												<h4 class="font-weight-semibold mb-0 fs-24">`+data[0]['net_salary']+`</h4>
+											</td>
+										</tr>
+										<tr>
+											<td class="font-weight-semibold w-20 pb-0 pt-1 text-muted">الراتب النهائي كتابة</td>
+											<td class="pb-0 pt-1"> 
+												<h5 class="mb-0  text-muted">`+tafqeet(data[0]['net_salary'], 'IQD')+`</h5>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					
+						<div class="modal-footer">
+							<div class="ml-auto">
+								<a href="#" class="btn btn-info" onclick="javascript:window.print();"><i class="si si-printer"></i> طباعة</a>
+								<a href="#" class="btn btn-success"><i class="feather feather-download"></i> خزن</a>
+								<a href="#" class="btn btn-primary"><i class="si si-paper-plane"></i> ارسال</a>
+								<a href="#" class="btn btn-danger" data-dismiss="modal"><i class="feather feather-x"></i> اغلاق</a>
+							</div>
+						</div>
+					</div>
+				</div>`;
+
+    $('#viewsalarymodal').html(mymodal);
+    $('#viewsalarymodal').modal('show');
+    },
+                                      		
+                                              error: function(e){  
+                                                   console.log("You should login!"); 
+                                              }
+                                              });
+  }
+  
+
+
+ function myprint(id){
+ //  window.print();
+   printJS(id, 'html')
+ //  printJS({ printable: id, type: 'html', style: 'direction:rtl;' })
+ } 
+
+  function myreport(){
+    $("#hr-payroll").excelexportjs({
+  containerid: "hr-payroll", 
+  datatype: 'json', 
+  dataset: mydata, 
+  columns: getColumns(mydata)     
+});
+  }
+</script>

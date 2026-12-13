@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Say hello using the People API</title>
+    <meta charset='utf-8' />
+  </head>
+  <body>
+  <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script>
+  const { createClient } = supabase
+  const _supabase = createClient('https://zcvcfteklhchxzkllsiu.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpjdmNmdGVrbGhjaHh6a2xsc2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE2NTYzMTM0MzAsImV4cCI6MTk3MTg4OTQzMH0.rLxVqpYDNoz5iMx8nKznhnnSQz6vKdeJTtTGK-m9_i0')
+
+  console.log('Supabase Instance: ', _supabase)
+_supabase.auth.signIn({
+  provider: 'google'
+})
+</script>
+  </body>
+</html>
